@@ -53,7 +53,7 @@ const VideoCard = ({ bg, border, ytId, title, description }) => {
   const embedUrl = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`
 
   return (
-    <div className={`bg-gradient-to-br ${bg} rounded-xl border ${border} overflow-hidden hover:shadow-md transition-all duration-200 flex flex-col`}>
+    <div className={`${bg} rounded-xl border ${border} overflow-hidden hover:shadow-md transition-all duration-200 flex flex-col`}>
       {!playing ? (
         <div className="relative cursor-pointer group" onClick={() => setPlaying(true)}>
           <img
@@ -66,7 +66,7 @@ const VideoCard = ({ bg, border, ytId, title, description }) => {
               e.currentTarget.nextElementSibling.style.display = 'flex'
             }}
           />
-          <div className="hidden w-full h-44 bg-gradient-to-br from-gray-100 to-gray-200 items-center justify-center flex-col gap-2">
+          <div className="hidden w-full h-44 bg-gray-100 items-center justify-center flex-col gap-2">
             <LuClapperboard className="h-10 w-10 text-[#17702D]" aria-hidden="true" />
             <span className="text-xs text-gray-500">Click to play</span>
           </div>
@@ -279,7 +279,7 @@ const Home = () => {
       tagClass: 'bg-[#1E963C] text-white',
       title: 'Agribusiness Summit 2026: what happened',
       desc: 'The crown of Phase 1 of our agribusiness journey, after five webinars: our first in-person Summit brought young people, farmers, founders and partners together in Accra for a panel, Spotlight talks from the field and a hands-on Agribusiness Model Canvas workshop. Phase 2, the Mentorship Programme, follows in 2027.',
-      meta: '138 registrations · 13 speakers and facilitators · 6 partners',
+      meta: '138 registrations, 13 speakers and facilitators, and 6 partners',
       href: '/reports/agribusiness-summit-2026',
       cta: 'See what happened',
       // A photo from the day, served from public/ (1600×822), shown whole.
@@ -361,10 +361,10 @@ const Home = () => {
   const resetPartner = () => { setPartnerOrg(''); setPartnerName(''); setPartnerEmail(''); setPartnerMessage(''); setPartnerStatus('idle') }
 
   const videoProjects = [
-    { id: 'taka', bg: 'from-[#F2FAE8] to-white', border: 'border-[#D4F0A0]', ytId: 'mqVJMGlINt4', title: 'Taka Kipawa App', description: 'Digital solutions for waste management and circular economy.' },
-    { id: 'circular', bg: 'from-[#F2FAE8] to-[#F2FAE8]', border: 'border-[#D4F0A0]', ytId: '2SIXUJJppP4', title: 'Circular Economy Innovation', description: 'Youth-led solutions for sustainable consumption and waste reduction.' },
-    { id: 'climate', bg: 'from-[#F2FAE8] to-white', border: 'border-[#D4F0A0]', ytId: 'GAE6AL3NWBo', title: 'Climate Action', description: 'Children advocating for environmental protection and climate action.' },
-    { id: 'galamsey', bg: 'from-[#F2FAE8] to-white', border: 'border-[#D4F0A0]', ytId: 'zDywICh3Ay0', title: 'Fight Against Galamsey', description: "Youth voices against illegal mining to protect Ghana's natural resources." },
+    { id: 'taka', bg: 'bg-[#F2FAE8]', border: 'border-[#D4F0A0]', ytId: 'mqVJMGlINt4', title: 'Taka Kipawa App', description: 'Digital solutions for waste management and circular economy.' },
+    { id: 'circular', bg: 'bg-[#F2FAE8]', border: 'border-[#D4F0A0]', ytId: '2SIXUJJppP4', title: 'Circular Economy Innovation', description: 'Youth-led solutions for sustainable consumption and waste reduction.' },
+    { id: 'climate', bg: 'bg-[#F2FAE8]', border: 'border-[#D4F0A0]', ytId: 'GAE6AL3NWBo', title: 'Climate Action', description: 'Children advocating for environmental protection and climate action.' },
+    { id: 'galamsey', bg: 'bg-[#F2FAE8]', border: 'border-[#D4F0A0]', ytId: 'zDywICh3Ay0', title: 'Fight Against Galamsey', description: "Youth voices against illegal mining to protect Ghana's natural resources." },
   ]
 
   return (
@@ -390,8 +390,8 @@ const Home = () => {
               className={`absolute inset-0 w-full h-full object-cover ${s.position || 'object-center'} transition-opacity duration-1000 ${idx === currentSlide ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
-          {/* Dark gradient overlay — stronger at bottom */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+          {/* Flat dark scrim so the headline stays readable over any photo */}
+          <div className="absolute inset-0 bg-black/55" />
 
           {/* Hero content. Nothing here changes size after the first paint, so
               the page never jumps as it loads or as the slides turn. */}
@@ -494,7 +494,7 @@ const Home = () => {
                 <a
                   key={e.href}
                   href={e.href}
-                  className={`group flex flex-col ${wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-10' : ''} bg-gradient-to-br from-[#0C2E11] to-[#123D16] rounded-2xl border border-[#78C31E]/40 p-6 xs:p-8 sm:p-10 no-underline hover:border-[#78C31E] hover:-translate-y-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#78C31E]`}
+                  className={`group flex flex-col ${wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-10' : ''} bg-[#0C2E11] rounded-2xl border border-[#78C31E]/40 p-6 xs:p-8 sm:p-10 no-underline hover:border-[#78C31E] hover:-translate-y-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#78C31E]`}
                 >
                   {e.flyer && (
                     <img
@@ -619,7 +619,7 @@ const Home = () => {
                   { label: 'Vision', value: 'Pan-African' },
                 ].map(({ label, value }) => (
                   <div key={label} className="bg-[#F2FAE8] border border-[#D4F0A0] rounded-xl px-4 py-3 text-center">
-                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">{label}</div>
+                    <div className="text-sm text-gray-700 mb-0.5">{label}</div>
                     <div className="text-sm font-bold text-[#17702D]">{value}</div>
                   </div>
                 ))}
@@ -711,10 +711,9 @@ const Home = () => {
               />
             </a>
             <div className="flex flex-col justify-center gap-4 p-6 text-center sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#17702D]">Phase 1, crowned · 7 November 2026</p>
               <h3 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">Agribusiness Summit 2026</h3>
               <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
-                Five webinars of sensitisation and education, crowned by our first in-person Summit in Accra: a panel on
+                On 7 November 2026, our first in-person Summit in Accra crowned five webinars of sensitisation and education: a panel on
                 building profitable agribusinesses, Spotlight talks from the field, and a hands-on Agribusiness Model Canvas
                 workshop where groups pitched their ideas.
               </p>
@@ -739,12 +738,12 @@ const Home = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xs:gap-6 mb-8">
             {[
               {
-                gradient: 'from-[#F2FAE8] to-white', border: 'border-[#D4F0A0]',
+                gradient: 'bg-[#F2FAE8]', border: 'border-[#D4F0A0]',
                 path: EPW_POSTER_HEADER, title: 'Agribusiness Webinar Series',
                 desc: 'Latest edition: Elevator Pitch Workshop with Aequitas Foundation — September 2026. An ongoing webinar series empowering youth with agribusiness knowledge and networks.', stat: '230+ Registrants',
               },
             ].map((p, i) => (
-              <div key={i} className={`bg-gradient-to-br ${p.gradient} rounded-xl border ${p.border} overflow-hidden hover:shadow-md transition-shadow flex flex-col`}>
+              <div key={i} className={`${p.gradient} rounded-xl border ${p.border} overflow-hidden hover:shadow-md transition-shadow flex flex-col`}>
                 <img
                   src={img(p.path)}
                   srcSet={cardSrcset(p.path)}
@@ -871,7 +870,7 @@ const Home = () => {
             {/* Right — video */}
             <div className="rounded-2xl overflow-hidden shadow-md border border-[#D4F0A0]">
               <VideoCard
-                bg="from-[#F2FAE8] to-white"
+                bg="bg-[#F2FAE8]"
                 border="border-[#D4F0A0]"
                 ytId="mqVJMGlINt4"
                 title="Taka Kipawa — Waste Management App"
@@ -892,7 +891,7 @@ const Home = () => {
               { icon: LuLightbulb, title: 'Skills & Leadership Workshops', desc: 'Practical workshops building leadership, entrepreneurship, and digital skills for young Ghanaians.' },
               { icon: LuMegaphone, title: 'Youth Advocacy Initiatives', desc: 'Amplifying youth voices in policy discussions on climate and sustainability at local and continental levels.' },
             ].map((a, idx) => (
-              <div key={idx} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)] bg-gradient-to-br from-[#F2FAE8] to-white rounded-xl p-5 border border-[#D4F0A0] hover:shadow-md transition-shadow flex flex-col">
+              <div key={idx} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)] bg-[#F2FAE8] rounded-xl p-5 border border-[#D4F0A0] hover:shadow-md transition-shadow flex flex-col">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17702D] shadow-sm ring-1 ring-[#D4F0A0]">
                   <a.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
@@ -909,7 +908,7 @@ const Home = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 xs:gap-6 mb-8">
 
             {/* Report 1 — September 2026 Elevator Pitch Workshop Report */}
-            <div className="bg-gradient-to-br from-[#F2FAE8] to-white rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+            <div className="bg-[#F2FAE8] rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
               <div className="relative">
                 <img
                   src={img(EPW_POSTER_HEADER)}
@@ -930,7 +929,7 @@ const Home = () => {
             </div>
 
             {/* Report 2 — Annual Report (cover = SWK team photo) */}
-            <div className="bg-gradient-to-br from-[#F2FAE8] to-white rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+            <div className="bg-[#F2FAE8] rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
               <div className="relative">
                 <img
                   src={img('v1773615456/photo_2026-03-15_22-53-24_iqemaf.jpg')}
@@ -946,7 +945,7 @@ const Home = () => {
                   }}
                 />
                 {/* Fallback cover */}
-                <div className="hidden w-full h-48 bg-gradient-to-br from-[#D4F0A0] to-[#F2FAE8] items-center justify-center">
+                <div className="hidden w-full h-48 bg-[#D4F0A0] items-center justify-center">
                   <LuChartColumn className="h-12 w-12 text-[#17702D]" aria-hidden="true" />
                 </div>
               </div>
@@ -963,8 +962,8 @@ const Home = () => {
             </div>
 
             {/* Report 3 — Coming soon */}
-            <div className="bg-gradient-to-br from-[#F2FAE8] to-white rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-              <div className="h-48 bg-gradient-to-br from-[#D4F0A0] to-[#F2FAE8] flex flex-col items-center justify-center gap-2">
+            <div className="bg-[#F2FAE8] rounded-xl border border-[#D4F0A0] overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+              <div className="h-48 bg-[#D4F0A0] flex flex-col items-center justify-center gap-2">
                 <LuClipboardList className="h-12 w-12 text-[#17702D]" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#0F5A24]">Coming Soon</span>
               </div>
@@ -1048,7 +1047,7 @@ const Home = () => {
                 Welcome to the Team
               </h2>
               <p className="text-lg text-gray-500 font-light leading-relaxed mb-4">
-                We're thrilled to welcome <strong className="text-gray-800 font-semibold">Moses B. Agyapong</strong> (Research &amp; Development),{' '}
+                We welcome <strong className="text-gray-800 font-semibold">Moses B. Agyapong</strong> (Research &amp; Development),{' '}
                 <strong className="text-gray-800 font-semibold">Esther Antonio</strong> (Communications &amp; Media), and{' '}
                 <strong className="text-gray-800 font-semibold">Prince Laar</strong> (Communications &amp; Media) as our newest volunteers.
               </p>
@@ -1102,7 +1101,7 @@ const Home = () => {
           <p className="text-sm xs:text-base text-gray-600 mb-6 text-center max-w-2xl mx-auto">Sign up to receive updates and news from SWK Ghana directly in your inbox.</p>
           {newsletterStatus === 'success' ? (
             <div className="text-center py-4">
-              <span className="text-[#17702D] font-semibold text-lg"><LuCircleCheck className="mr-1.5 inline h-5 w-5 -mt-0.5" aria-hidden="true" />You're subscribed! Welcome to the SWK Ghana community.</span>
+              <span className="text-[#17702D] font-semibold text-lg"><LuCircleCheck className="mr-1.5 inline h-5 w-5 -mt-0.5" aria-hidden="true" />You're subscribed. Welcome to the SWK Ghana community.</span>
             </div>
           ) : (
             <form className="max-w-xl mx-auto flex flex-col sm:flex-row gap-3" onSubmit={handleNewsletterSubmit}>
@@ -1130,7 +1129,7 @@ const Home = () => {
         {/* ══ 15. CTA ═════════════════════════════════════════════════════════ */}
         <FlowPanel className="text-center py-10 sm:py-16 mb-10 sm:mb-16 px-6 sm:px-12">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">Join the Movement</h2>
-          <p className="text-lg sm:text-xl text-white/90 font-light mb-10 max-w-2xl mx-auto">Together, we can empower young people, transform communities, and protect our planet.</p>
+          <p className="text-lg sm:text-xl text-white/90 font-light mb-10 max-w-2xl mx-auto">Give your time, your skills or your support to young people building agribusinesses and cleaner communities in Ghana.</p>
           <div className="flex flex-col gap-4 justify-center items-stretch max-w-xs mx-auto sm:max-w-none sm:flex-row sm:items-center">
             <button className="bg-white text-[#17702D] font-bold text-base px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors w-full sm:w-auto" onClick={() => setIsVolunteerOpen(true)}>Volunteer Today</button>
             <button className="border-2 border-white text-white hover:bg-white hover:text-[#1E963C] px-8 py-4 rounded-xl font-bold transition-colors text-base w-full sm:w-auto" onClick={() => setIsPartnerOpen(true)}>Partner With Us</button>
@@ -1168,7 +1167,7 @@ const Home = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">Application Received!</h4>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Application received</h4>
                 <p className="text-sm text-gray-600 mb-5">Thank you, {volunteerFullName.split(' ')[0]}! We'll be in touch soon.</p>
                 <button onClick={() => { setIsVolunteerOpen(false); resetVolunteer() }} className="btn-gradient px-6 py-2 text-sm">Close</button>
               </div>
@@ -1261,7 +1260,7 @@ const Home = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">Inquiry Received!</h4>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Inquiry received</h4>
                 <p className="text-sm text-gray-600 mb-5">Thank you for your interest in partnering with SWK Ghana. We'll be in touch soon.</p>
                 <button onClick={() => { setIsPartnerOpen(false); resetPartner() }} className="btn-gradient px-6 py-2 text-sm">Close</button>
               </div>
