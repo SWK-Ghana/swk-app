@@ -16,11 +16,11 @@ const API = { '/api/admin': admin, '/api/subscribe': subscribe, '/api/visit': vi
 const ALIASES = {
   '/epwwebinar': '/pitch-workshop-2026',
   '/pitch': '/pitch-workshop-2026',
-  '/volunteers': '/summit-call-for-volunteers',
+  '/volunteers': '/mentorship-join',
   '/feedback': '/summit-feedback',
   '/speaker-feedback': '/summit-speaker-feedback',
-  '/mentorship': '/summit-mentorship',
-  '/become-a-mentor': '/mentorship-2027-mentors',
+  '/mentorship': '/mentorship-join',
+  '/become-a-mentor': '/mentorship-join',
   '/partners': '/summit-call-for-partners',
 }
 

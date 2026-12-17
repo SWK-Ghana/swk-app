@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0C2E11" />
+
+  <title>Join the Mentorship Programme 2027: Mentee, Mentor or Volunteer | SWK Ghana</title>
+  <meta name="description"
+    content="One place to sign up for the SWK Ghana Agribusiness Mentorship Programme 2027. Join as a mentee (ages 18 to 35), a mentor or a volunteer. The programme starts in July 2027." />
+  <link rel="canonical" href="https://swkghana.org/mentorship" />
+  <meta name="author" content="SWK Ghana" />
+  <link rel="icon" type="image/png"
+    href="https://res.cloudinary.com/dwgj3lovn/image/upload/v1760294682/SWK_LOGO_es585y.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SWK Ghana" />
+  <meta property="og:locale" content="en_GH" />
+  <meta property="og:title" content="Join the SWK Agribusiness Mentorship Programme 2027" />
+  <meta property="og:description" content="Sign up as a mentee, a mentor or a volunteer. Three months learning from people who run agribusinesses, then three months taking your first steps." />
+  <meta property="og:url" content="https://swkghana.org/mentorship" />
+  <meta property="og:image"
+    content="https://res.cloudinary.com/dwgj3lovn/image/upload/c_pad,w_1200,h_630,b_rgb:0C2E11,q_auto,f_auto/v1760294682/SWK_LOGO_es585y.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,400..700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/patterns/patterns.css" />
+
+  <style>
+    /* Quality line: a printed sign-up sheet that works one-handed on a phone.
+       Figtree is SWK Ghana's own face for these pages: round, friendly and clear at small sizes. */
+    :root {
+      --lime: #78C31E;
+      --lime-hi: #8AD62B;
+      --green-text: #17702D;   /* 6.2:1 on white */
+      --green-deep: #123D16;
+      --green-900: #0C2E11;
+      --white: #FFFFFF;
+      --cream: #F7FAF2;
+      --ink: #1C2118;          /* 15:1 on white */
+      --ink-soft: #4A5346;     /* 8:1 on white */
+      --line: #6B8A6F;         /* 3.8:1 on white, for field and card edges */
+      --line-soft: rgba(23, 112, 45, .16);
+      --danger: #B3261E;       /* 6.5:1 on white */
+      --font: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --shell: 1200px;
+      --gutter: clamp(1.25rem, 5vw, 3rem);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --radius: 18px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font); font-size: clamp(1rem, .96rem + .25vw, 1.125rem); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    h1, h2, h3 { font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    ::selection { background: var(--lime); color: var(--green-deep); }
+    :focus-visible { outline: 3px solid var(--green-text); outline-offset: 3px; border-radius: 4px; }
+    .topbar :focus-visible, .hero :focus-visible, .footer :focus-visible { outline-color: var(--lime); }
+
+    .shell { width: 100%; max-width: var(--shell); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip { position: absolute; left: 50%; top: 0; transform: translate(-50%, -120%); z-index: 200; background: var(--lime); color: var(--green-deep); font-weight: 700; padding: .75rem 1.25rem; border-radius: 0 0 10px 10px; text-decoration: none; }
+    .skip:focus { transform: translate(-50%, 0); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; font-size: 1.02rem; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; padding: .9rem 2rem; border-radius: 999px; font-family: inherit; transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease); }
+    .btn svg { width: 1.1em; height: 1.1em; flex: none; }
+    .btn--lime { background: var(--lime); color: var(--green-deep); }
+    .btn--lime:hover { background: var(--lime-hi); transform: translateY(-2px); }
+    .btn--lime:active { transform: translateY(0); }
+    .btn--ghost { background: transparent; color: var(--green-text); border: 1.5px solid var(--line); padding: .8rem 1.5rem; }
+    .btn--ghost:hover { background: rgba(120, 195, 30, .12); border-color: var(--green-text); }
+    .btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .topbar { background: var(--green-900); color: var(--white); }
+    .topbar__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; flex-wrap: wrap; }
+    .lockup { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; min-height: 44px; }
+    .lockup img { height: 34px; width: auto; border-radius: 6px; }
+    .lockup span { font-weight: 800; color: var(--white); font-size: 1rem; }
+    .topbar__links { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; font-size: .95rem; font-weight: 700; }
+    .topbar__links a { text-decoration: none; color: rgba(255,255,255,.88); display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+    .topbar__links a:hover { color: var(--lime); }
+    .topbar__links svg { width: 16px; height: 16px; }
+
+    /* Flow, SWK's signature pattern, under a flat deep-green veil; Kente on the right. */
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--green-900) url('/patterns/flow.svg') 0 0 / 640px auto; color: var(--white); padding-block: clamp(2.5rem, 6vw, 4rem); text-align: center; }
+    .hero::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; pointer-events: none; width: min(54vw, 760px); aspect-ratio: 4 / 3; background: url('/patterns/kente.svg') right top / contain no-repeat; opacity: .45; }
+    .hero::after { content: ""; position: absolute; z-index: -2; inset: 0; background: rgba(12, 46, 17, .9); }
+    @media (max-width: 899px) { .hero::before { width: 90vw; opacity: .22; } }
+    .hero h1 { color: var(--white); font-size: clamp(2.2rem, 1.5rem + 3.2vw, 3.5rem); max-width: 18ch; margin-inline: auto; }
+    .hero__lede { color: rgba(255,255,255,.9); max-width: 56ch; margin: 1rem auto 0; }
+    .hero__facts { display: grid; gap: .6rem; margin-top: 1.5rem; justify-items: center; }
+    .hero__fact { display: flex; align-items: flex-start; gap: .65rem; font-size: .97rem; color: rgba(255,255,255,.92); text-align: left; max-width: 44rem; }
+    .hero__fact svg { width: 20px; height: 20px; flex: none; color: var(--lime); margin-top: .1rem; }
+    .hero__about { margin-top: 1.25rem; }
+    .hero__about a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1.5px; }
+    .hero__about a:hover { color: #fff; }
+    .hero__about svg { width: 1.05em; height: 1.05em; flex: none; }
+
+    .reg { padding-block: clamp(2rem, 6vw, 4rem); }
+    .reg__card { max-width: 52rem; margin-inline: auto; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 2.75rem); }
+
+    /* The role chooser: the one decision that opens the right questions. */
+    .pick h2 { text-align: center; font-size: clamp(1.4rem, 1.2rem + .9vw, 1.9rem); color: var(--green-deep); }
+    .pick__lede { text-align: center; color: var(--ink-soft); margin: .5rem auto 1.5rem; max-width: 40rem; font-size: .98rem; }
+    .roles { display: grid; gap: .75rem; grid-template-columns: 1fr; border: 0; padding: 0; margin: 0; min-width: 0; }
+    @media (min-width: 760px) { .roles { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+    .role { position: relative; display: block; cursor: pointer; padding: 1.1rem 1.1rem 1.15rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--white); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+    .role:hover { border-color: var(--green-text); background: rgba(120, 195, 30, .07); }
+    .role input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .role__mark { position: absolute; top: .9rem; right: .9rem; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); display: grid; place-items: center; color: var(--green-deep); transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+    .role__mark svg { width: 14px; height: 14px; opacity: 0; transition: opacity .2s var(--ease); }
+    .role__title { display: block; font-size: 1.25rem; font-weight: 800; color: var(--green-deep); padding-right: 2rem; }
+    .role__sub { display: block; margin-top: .35rem; font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
+    .role:has(input:checked) { border-color: var(--green-text); border-width: 2px; padding: calc(1.1rem - .5px) calc(1.1rem - .5px) calc(1.15rem - .5px); background: rgba(120, 195, 30, .12); }
+    .role:has(input:checked) .role__mark { background: var(--lime); border-color: var(--green-text); }
+    .role:has(input:checked) .role__mark svg { opacity: 1; }
+    .role:has(input:focus-visible) { outline: 3px solid var(--green-text); outline-offset: 3px; }
+    .pick__alt { text-align: center; margin-top: 1.1rem; font-size: .95rem; color: var(--ink-soft); }
+    .pick__alt a { color: var(--green-text); font-weight: 700; text-underline-offset: .2em; }
+    .pick__status { text-align: center; min-height: 1.4em; margin-top: .75rem; font-size: .92rem; font-weight: 600; color: var(--green-text); }
+
+    .formwrap { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+    .formwrap > .role-form { animation: reveal .3s var(--ease) both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .formwrap__empty { text-align: center; color: var(--ink-soft); font-size: .98rem; padding-block: .5rem; }
+
+    .reg__progress { display: flex; align-items: center; gap: .75rem; margin-bottom: clamp(1.25rem, 3.5vw, 1.75rem); }
+    .reg__bar { flex: 1; height: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+    .reg__bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--green-text); transition: width .35s var(--ease); }
+    .reg__count { font-size: .9rem; font-weight: 700; color: var(--green-text); flex: none; font-variant-numeric: tabular-nums; }
+    .reg__step { display: none; }
+    .reg__step.is-active { display: block; }
+    .reg__step h2 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); color: var(--green-text); margin-bottom: .4rem; text-align: center; }
+    .reg__step > p { color: var(--ink-soft); font-size: .97rem; margin-bottom: 1.6rem; text-align: center; }
+
+    .field { margin-bottom: 1.35rem; }
+    .field > label, .field__legend { display: block; font-size: .95rem; font-weight: 700; color: var(--ink); margin-bottom: .45rem; }
+    .field__hint { display: block; font-weight: 500; font-size: .85rem; color: var(--ink-soft); margin-top: .15rem; }
+    .req { color: var(--danger); margin-left: .15rem; }
+    .field input[type="text"], .field input[type="tel"], .field input[type="email"], .field input[type="url"], .field textarea { width: 100%; min-height: 48px; font-family: var(--font); font-size: 1rem; color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: .8rem .9rem; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+    .field textarea { min-height: 5.5rem; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--green-text); box-shadow: 0 0 0 3px rgba(23, 112, 45, .28); }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
+    .field__error { display: none; margin-top: .4rem; font-size: .88rem; font-weight: 600; color: var(--danger); }
+    .field.has-error .field__error { display: block; }
+    fieldset.field { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+    .choices { display: grid; gap: .5rem; }
+    .choice { display: flex; align-items: flex-start; gap: .65rem; min-height: 48px; padding: .7rem .85rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; font-size: .96rem; line-height: 1.45; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+    .choice:hover { border-color: var(--green-text); background: rgba(120, 195, 30, .07); }
+    .choice input { margin: .2rem 0 0; width: 1.1rem; height: 1.1rem; accent-color: var(--green-text); flex: none; cursor: pointer; }
+    .choice:has(input:checked) { border-color: var(--green-text); background: rgba(120, 195, 30, .12); }
+    .choice:has(input:focus-visible) { outline: 3px solid var(--green-text); outline-offset: 2px; }
+    .choice > span { display: block; }
+    .choice__sub { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: .2rem; line-height: 1.45; }
+    .mentors { display: grid; gap: .5rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .mentors { grid-template-columns: repeat(2, 1fr); } }
+    .field__note { margin-top: .45rem; font-size: .88rem; font-weight: 600; color: var(--ink-soft); min-height: 1em; }
+
+    .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+    .reg__nav { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-top: clamp(1.5rem, 3.5vw, 2rem); padding-top: clamp(1.25rem, 3vw, 1.6rem); border-top: 1px solid var(--line-soft); }
+    @media (max-width: 640px) {
+      .reg__nav { position: sticky; bottom: 0; z-index: 3; margin-inline: calc(var(--gutter) * -1); padding: .9rem var(--gutter) max(.9rem, env(safe-area-inset-bottom)); margin-top: 1.25rem; background: var(--white); border-top: 1px solid var(--line-soft); }
+      .reg__nav > span { display: none; }
+      .reg__nav .btn { flex: 1 1 auto; justify-content: center; padding-inline: 1rem; }
+    }
+    .reg__status { margin-top: 1rem; font-size: .95rem; font-weight: 600; min-height: 1.4em; }
+    .reg__status.is-error { color: var(--danger); }
+    .reg__done { display: none; text-align: center; padding: clamp(1rem, 3vw, 2rem) 0; }
+    .reg__done.is-active { display: block; }
+    .reg__done .tick { width: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--green-deep); }
+    .reg__done .tick svg { width: 32px; height: 32px; }
+    .reg__done .tick path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+    .reg__done.is-active .tick path { animation: draw .4s .1s var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .reg__done h2 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); color: var(--green-text); margin-bottom: .6rem; }
+    .reg__done p { color: var(--ink-soft); max-width: 34rem; margin-inline: auto; }
+    .reg__done .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: clamp(1.5rem, 3.5vw, 2rem); }
+    .reg__unconfigured { display: none; margin-top: 1.25rem; padding: 1rem 1.15rem; border-radius: var(--radius-sm); background: #EEF3F8; border: 1.5px solid #4F6A85; color: #1F3347; font-size: .95rem; font-weight: 600; }
+
+    .footer { position: relative; isolation: isolate; background: var(--green-900) url('/patterns/flow.svg') 0 0 / 640px auto; color: rgba(255, 255, 255, .8); padding-block: clamp(2rem, 5vw, 3rem); font-size: .92rem; }
+    .footer::after { content: ""; position: absolute; z-index: -1; inset: 0; background: rgba(12, 46, 17, .9); }
+    .footer__row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+    .footer a { color: rgba(255,255,255,.9); text-decoration: none; font-weight: 700; }
+    .footer a:hover { color: var(--lime); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .role, .choice, .reg__bar span { transition: none; }
+      .btn--lime:hover { transform: none; }
+      .formwrap > .role-form { animation: none; }
+      .reg__done .tick path { stroke-dashoffset: 0; animation: none !important; }
+    }
+  </style>
+  <script src="/visit.js" data-auto defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#join">Skip to the sign-up</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="i-clock" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></g>
+      <g id="i-users" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></g>
+      <g id="i-heart" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></g>
+      <g id="i-hand" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 3 3a1 1 0 0 0 3-3l-3.5-3.5" /><path d="m21 10-4.5-4.5a1 1 0 0 0-1.5 0L3 17" /><path d="M3 6h2l6.5 6.5" /></g>
+      <g id="i-arrow-right" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></g>
+      <g id="i-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5" /></g>
+    </defs>
+  </svg>
+
+  <main id="main">
+    <div class="topbar">
+      <div class="shell topbar__bar">
+        <a class="lockup" href="https://www.swkghana.org" aria-label="SWK Ghana home">
+          <img src="https://res.cloudinary.com/dwgj3lovn/image/upload/v1760294682/SWK_LOGO_es585y.png" alt="SWK Ghana" width="34" height="34" />
+          <span>SWK Ghana</span>
+        </a>
+        <div class="topbar__links">
+          <a href="https://swkghana.org/mentorship-programme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users" /></svg>About the programme</a>
+          <a href="https://swkghana.org/sponsor"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart" /></svg>Sponsor a mentee</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="shell">
+        <h1>Join the Mentorship Programme 2027</h1>
+        <p class="hero__lede">
+          A six-month agribusiness programme for young people aged 18 to 35. Three months learning from people who already run agribusinesses, then three months taking your first steps with their coaching. It starts in July 2027. Tell us how you want to take part.
+        </p>
+        <div class="hero__facts">
+          <span class="hero__fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock" /></svg>Each sign-up takes about 5 minutes and has 3 short pages.</span>
+          <span class="hero__fact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand" /></svg>Signing up is not an application. Mentee applications open in May 2027.</span>
+        </div>
+        <p class="hero__about"><a href="/mentorship-programme">Read how the programme works <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></p>
+      </div>
+    </header>
+    <div class="swk-strip" aria-hidden="true"></div>
+
+    <!-- The one sign-up page. Each role keeps its own questions and its own Google Sheet:
+         the three forms below post to the same Apps Script web apps as before
+         (docs/summit-mentorship.gs, docs/mentorship-2027-mentors.gs,
+         docs/mentorship-2027-volunteers.gs). Generated from those three pages. -->
+    <section class="reg" id="join" aria-labelledby="pick-title">
+      <div class="shell">
+        <div class="reg__card">
+          <div class="pick">
+            <h2 id="pick-title">How would you like to take part?</h2>
+            <p class="pick__lede">Choose one. You can come back and sign up in another role too.</p>
+            <fieldset class="roles">
+              <legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Your role in the programme</legend>
+              <label class="role">
+                <input type="radio" name="role" value="mentee" />
+                <span class="role__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check" /></svg></span>
+                <span class="role__title">Mentee</span>
+                <span class="role__sub">I am 18 to 35 and want to start or grow an agribusiness with a mentor.</span>
+              </label>
+              <label class="role">
+                <input type="radio" name="role" value="mentor" />
+                <span class="role__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check" /></svg></span>
+                <span class="role__title">Mentor</span>
+                <span class="role__sub">I run or work in agribusiness and can guide a circle of four mentees.</span>
+              </label>
+              <label class="role">
+                <input type="radio" name="role" value="volunteer" />
+                <span class="role__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check" /></svg></span>
+                <span class="role__title">Volunteer</span>
+                <span class="role__sub">I can give time or skills to events, communications, research or mentee check-ins.</span>
+              </label>
+            </fieldset>
+            <p class="pick__alt">Want to pay for a mentee's place instead? <a href="/sponsor">Sponsor a mentee</a>.</p>
+            <p class="pick__status" id="pick-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="formwrap" id="formwrap">
+            <p class="formwrap__empty" id="formwrap-empty">Choose a role above and the questions appear here.</p>
+            <div class="role-form" id="mentee-panel" hidden>
+<form id="mentee-reg-form" novalidate>
+            <div class="reg__progress" id="mentee-reg-progress">
+              <span class="reg__count">Page <span id="mentee-reg-step-num">1</span> of 3</span>
+              <span class="reg__bar"><span id="mentee-reg-bar"></span></span>
+            </div>
+
+            <!-- Honeypot — never named "company"/"organization" (see summit-2026.html for why). -->
+            <div class="hp" aria-hidden="true">
+              <label>Leave this field blank
+                <input type="text" name="swk_ref" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <!-- ── Page 1: About you ── -->
+            <div class="reg__step is-active" data-step="1">
+              <h2>About you</h2>
+              <p>So we know who is interested and can keep you informed.</p>
+
+              <div class="field">
+                <label for="mentee-f-fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentee-f-fullName" name="fullName" type="text" autocomplete="name" required />
+                <p class="field__error">Please enter your full name.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentee-f-phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentee-f-phone" name="phone" type="tel" autocomplete="tel" required />
+                <p class="field__error">Please enter a phone number we can reach you on.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentee-f-email">Email address<span class="field__hint">Optional, but useful for programme updates.</span></label>
+                <input id="mentee-f-email" name="email" type="email" autocomplete="email" />
+                
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">Gender <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="gender" value="Female" required /> Female</label>
+                  <label class="choice"><input type="radio" name="gender" value="Male" /> Male</label>
+                  <label class="choice"><input type="radio" name="gender" value="Prefer not to say" /> Prefer not to say</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Age <span class="req" aria-hidden="true">*</span><span class="field__hint">The programme is for ages 18 to 35.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="ageGroup" value="Under 18" required /> Under 18</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="18 to 24" /> 18 to 24</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="25 to 29" /> 25 to 29</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="30 to 35" /> 30 to 35</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="Over 35" /> Over 35</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="mentee-f-location">Town and region <span class="req" aria-hidden="true">*</span><span class="field__hint">For example: Kasoa, Central Region</span></label>
+                <input id="mentee-f-location" name="location" type="text" required />
+                <p class="field__error">Please tell us where you are.</p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">What do you do now? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="status" value="Student" required /> Student</label>
+                  <label class="choice"><input type="radio" name="status" value="Employed" /> Employed</label>
+                  <label class="choice"><input type="radio" name="status" value="Self-employed" /> Self-employed</label>
+                  <label class="choice"><input type="radio" name="status" value="Running a business" /> Running a business</label>
+                  <label class="choice"><input type="radio" name="status" value="Looking for work" /> Looking for work</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">How have you connected with SWK Ghana so far? <span class="req" aria-hidden="true">*</span><span class="field__hint">Tick all that apply.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="connection" value="Agribusiness webinar series" required /> Agribusiness webinar series</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="Agribusiness Summit 2026" /> Agribusiness Summit 2026</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="Elevator Pitch Workshop" /> Elevator Pitch Workshop</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="SWK WhatsApp community" /> SWK WhatsApp community</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="Social media" /> Social media</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="A friend told me" /> A friend told me</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="This is my first time" /> This is my first time</label>
+                </div>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Are you in the SWK Ghana WhatsApp community? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="inCommunity" value="Yes, I have joined" required /> Yes, I have joined</label>
+                  <label class="choice"><input type="radio" name="inCommunity" value="Not yet, please add me" /> Not yet, please add me</label>
+                  <label class="choice"><input type="radio" name="inCommunity" value="Not sure" /> Not sure</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <!-- ── Page 2: Where you are ── -->
+            <div class="reg__step" data-step="2">
+              <h2>Where you are</h2>
+              <p>This shapes the tracks, the mentors we recruit and the support we raise money for.</p>
+
+              <fieldset class="field">
+                <legend class="field__legend">Where are you with your agribusiness? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="stage" value="Just an idea" required /> Just an idea</label>
+                  <label class="choice"><input type="radio" name="stage" value="Planning it" /> Planning it</label>
+                  <label class="choice"><input type="radio" name="stage" value="Started, under a year ago" /> Started, under a year ago</label>
+                  <label class="choice"><input type="radio" name="stage" value="Running for 1 to 3 years" /> Running for 1 to 3 years</label>
+                  <label class="choice"><input type="radio" name="stage" value="Running for over 3 years" /> Running for over 3 years</label>
+                  <label class="choice"><input type="radio" name="stage" value="No idea yet, but I want to start" /> No idea yet, but I want to start</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="mentee-f-ventureName">Name of your business or idea, if it has one</label>
+                <input id="mentee-f-ventureName" name="ventureName" type="text" />
+                
+              </div>
+
+              <div class="field">
+                <label for="mentee-f-ventureDetails">In a sentence or two, what is it?<span class="field__hint">What you grow, make or sell, and to whom. Leave blank if you are still looking for an idea.</span></label>
+                <textarea id="mentee-f-ventureDetails" name="ventureDetails" rows="2"></textarea>
+                
+              </div>
+
+              <fieldset class="field" data-max="2">
+                <legend class="field__legend">Which areas interest you most? <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to two.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="tracks" value="Production" required /><span>Production<span class="choice__sub">Crops, livestock, poultry, fish; climate-smart farming, inputs, irrigation</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Processing and value addition" /><span>Processing and value addition<span class="choice__sub">Drying, milling, packaging, product development, standards</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Markets and trade" /><span>Markets and trade<span class="choice__sub">Selling, aggregation, export, branding, digital marketing</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Agri-tech and innovation" /><span>Agri-tech and innovation<span class="choice__sub">Drones, farm data, digital platforms, solar</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Not sure yet" /> Not sure yet</label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field" data-max="3">
+                <legend class="field__legend">What holds you back most right now? <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to three.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="challenges" value="Money to start" required /> Money to start</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Access to land" /> Access to land</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Finding buyers and markets" /> Finding buyers and markets</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Knowledge and skills" /> Knowledge and skills</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Inputs and equipment" /> Inputs and equipment</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Keeping records and managing money" /> Keeping records and managing money</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Registration and standards (FDA, GSA)" /> Registration and standards (FDA, GSA)</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Technology" /> Technology</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Transport and storage" /> Transport and storage</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Confidence" /> Confidence</label>
+                  <label class="choice"><input type="checkbox" name="challenges" value="Other" /> Other</label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field" data-max="3">
+                <legend class="field__legend">Which kinds of support would help you most? <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to three.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="support" value="A one-to-one mentor" required /> A one-to-one mentor</label>
+                  <label class="choice"><input type="checkbox" name="support" value="Time inside a working farm or business" /> Time inside a working farm or business</label>
+                  <label class="choice"><input type="checkbox" name="support" value="Group clinics and masterclasses" /> Group clinics and masterclasses</label>
+                  <label class="choice"><input type="checkbox" name="support" value="A peer group of other young agripreneurs" /> A peer group of other young agripreneurs</label>
+                  <label class="choice"><input type="checkbox" name="support" value="Start-up funding or a starter kit" /> Start-up funding or a starter kit</label>
+                  <label class="choice"><input type="checkbox" name="support" value="Links to buyers and markets" /> Links to buyers and markets</label>
+                  <label class="choice"><input type="checkbox" name="support" value="Free courses (e.g. the Agribusiness e-Academy)" /> Free courses (e.g. the Agribusiness e-Academy)</label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">To start small, roughly how much would you need? <span class="req" aria-hidden="true">*</span><span class="field__hint">A rough guess is fine. It helps us plan start-up support.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="startNeed" value="Under GH₵1,000" required /> Under GH₵1,000</label>
+                  <label class="choice"><input type="radio" name="startNeed" value="GH₵1,000 to 5,000" /> GH₵1,000 to 5,000</label>
+                  <label class="choice"><input type="radio" name="startNeed" value="GH₵5,000 to 20,000" /> GH₵5,000 to 20,000</label>
+                  <label class="choice"><input type="radio" name="startNeed" value="Over GH₵20,000" /> Over GH₵20,000</label>
+                  <label class="choice"><input type="radio" name="startNeed" value="Not sure" /> Not sure</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <!-- ── Page 3: The programme ── -->
+            <div class="reg__step" data-step="3">
+              <h2>The programme</h2>
+              <p>Six months, July to December 2027. Free for mentees.</p>
+
+              <fieldset class="field">
+                <legend class="field__legend">Would you like to apply when applications open in May 2027? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="interest" value="Yes, I plan to apply" required /> Yes, I plan to apply</label>
+                  <label class="choice"><input type="radio" name="interest" value="Maybe, tell me more" /> Maybe, tell me more</label>
+                  <label class="choice"><input type="radio" name="interest" value="No, but keep me in the community" /> No, but keep me in the community</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Could you give about 6 hours a month, July to December 2027? <span class="req" aria-hidden="true">*</span><span class="field__hint">One mentor-circle session, one one-to-one session and one group clinic each month.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="availability" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="availability" value="Not sure" /> Not sure</label>
+                  <label class="choice"><input type="radio" name="availability" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">How would you prefer to meet your mentor? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="format" value="In person" required /> In person</label>
+                  <label class="choice"><input type="radio" name="format" value="Online" /> Online</label>
+                  <label class="choice"><input type="radio" name="format" value="Both" /> Both</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="mentee-f-goal">If you joined, what would you want to have achieved by December 2027?<span class="field__hint">Optional. For example: my first 100 customers, my poultry farm running, a registered product.</span></label>
+                <textarea id="mentee-f-goal" name="goal" rows="3"></textarea>
+                
+              </div>
+
+              <fieldset class="field" data-max="2">
+                <legend class="field__legend">Is there a Summit speaker or facilitator you would especially like to learn from?<span class="field__hint">Optional. Choose up to two. We will ask them, but every match depends on their time and the programme's mentors.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Wilfred Agbi" /><span>Wilfred Agbi<span class="choice__sub">Founder and CEO, Calidad Farms Limited</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Tracey Rama Osman Tia" /><span>Tracey Rama Osman Tia<span class="choice__sub">Agricultural Drone Pilot; Co-founder, C2 Drone Consult and Drones &amp; More</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Richard Yennunam Laarison" /><span>Richard Yennunam Laarison<span class="choice__sub">Co-founder, Vehlverde Farms</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Samuel Yeboah" /><span>Samuel Yeboah<span class="choice__sub">Country Director, Dream Renewables</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Sheila Cornelius" /><span>Sheila Cornelius<span class="choice__sub">CEO, Lam Naturals; Managing Director, Cornelius Farms</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Wendy Dumelo" /><span>Wendy Dumelo<span class="choice__sub">CEO and Co-Founder, JERO Foods</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Jonathan Kwarteng" /><span>Jonathan Kwarteng<span class="choice__sub">Founder and CEO, Farmer Hut, Ada</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Leticia Boateng" /><span>Leticia Boateng<span class="choice__sub">Digital Learning Advisor, GIZ · Agri-Business Facility for Africa</span></span></label>
+                  <label class="choice"><input type="checkbox" name="preferredMentors" value="Elizabeth Kabukie Ocansey" /><span>Elizabeth Kabukie Ocansey<span class="choice__sub">Broadcast Journalist, ChannelOne TV and Citi FM</span></span></label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">May we contact you about the programme and other SWK Ghana opportunities? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentContact" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="consentContact" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">May we use your answers, without your name, in our research and public reports? <span class="req" aria-hidden="true">*</span><span class="field__hint">We only ever publish totals, never one person's answers.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentResearch" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="consentResearch" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <div class="reg__nav">
+              <button type="button" class="btn btn--ghost" id="mentee-reg-back" hidden>&larr; Back</button>
+              <span style="flex:1"></span>
+              <button type="button" class="btn btn--lime" id="mentee-reg-next">
+                Continue
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+              <button type="submit" class="btn btn--lime" id="mentee-reg-submit" hidden>
+                Register my interest
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </div>
+
+            <p class="reg__status" id="mentee-reg-status" role="status" aria-live="polite"></p>
+            <p class="reg__unconfigured" id="mentee-reg-unconfigured">
+              This form is not connected yet. In the meantime, write to us at
+              <a href="mailto:info@swkghana.org">info@swkghana.org</a>.
+            </p>
+          </form>
+
+<div class="reg__done" id="mentee-reg-done">
+            <div class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m20 6-11 11-5-5" />
+              </svg>
+            </div>
+            <h2>You are on the list.</h2>
+            <p>
+              Thank you. Your answers will shape the programme. We will share updates, including when applications open in May 2027, through the SWK Ghana WhatsApp community and the contacts you gave us.
+            </p>
+            <div class="links">
+              <a class="btn btn--lime" href="https://online.atingi.org/auth/emailgiz/referral.php?code=YUj5viM2aQzzJdV" target="_blank" rel="noopener noreferrer">Agribusiness e-Academy</a>
+              <a class="btn btn--ghost" href="https://chat.whatsapp.com/LrSVJrNFHGY6kdPnW8xoTu" target="_blank" rel="noopener noreferrer">Join the WhatsApp community</a>
+            </div>
+          </div>
+            </div>
+            <div class="role-form" id="mentor-panel" hidden>
+<form id="mentor-reg-form" novalidate>
+            <div class="reg__progress" id="mentor-reg-progress">
+              <span class="reg__count">Page <span id="mentor-reg-step-num">1</span> of 3</span>
+              <span class="reg__bar"><span id="mentor-reg-bar"></span></span>
+            </div>
+
+            <!-- Honeypot — never named "company"/"organization" (see summit-2026.html for why). -->
+            <div class="hp" aria-hidden="true">
+              <label>Leave this field blank
+                <input type="text" name="swk_ref" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <!-- ── Page 1: About you ── -->
+            <div class="reg__step is-active" data-step="1">
+              <h2>About you</h2>
+              <p>So we know who you are and can verify your experience.</p>
+
+              <div class="field">
+                <label for="mentor-f-fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentor-f-fullName" name="fullName" type="text" autocomplete="name" required />
+                <p class="field__error">Please enter your full name.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentor-f-phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentor-f-phone" name="phone" type="tel" autocomplete="tel" required />
+                <p class="field__error">Please enter a phone number we can reach you on.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentor-f-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentor-f-email" name="email" type="email" autocomplete="email" required />
+                <p class="field__error">Please enter your email address.</p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">Gender</legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="gender" value="Female" /> Female</label>
+                  <label class="choice"><input type="radio" name="gender" value="Male" /> Male</label>
+                  <label class="choice"><input type="radio" name="gender" value="Prefer not to say" /> Prefer not to say</label>
+                </div>
+                
+              </fieldset>
+
+              <div class="field">
+                <label for="mentor-f-location">Town and region <span class="req" aria-hidden="true">*</span><span class="field__hint">Where your business is, for in-person visits.</span></label>
+                <input id="mentor-f-location" name="location" type="text" required />
+                <p class="field__error">Please tell us where you are.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentor-f-organisation">Business or organisation <span class="req" aria-hidden="true">*</span></label>
+                <input id="mentor-f-organisation" name="organisation" type="text" required />
+                <p class="field__error">Please name your business or organisation.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentor-f-role">Your role <span class="req" aria-hidden="true">*</span><span class="field__hint">For example: Founder and CEO</span></label>
+                <input id="mentor-f-role" name="role" type="text" required />
+                <p class="field__error">Please tell us your role.</p>
+              </div>
+
+              <div class="field">
+                <label for="mentor-f-website">Website, LinkedIn or business page<span class="field__hint">Optional, but it helps us verify you quickly.</span></label>
+                <input id="mentor-f-website" name="website" type="url" />
+                
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">Years of experience in agribusiness <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="experience" value="Under 5" required /> Under 5</label>
+                  <label class="choice"><input type="radio" name="experience" value="5 to 9" /> 5 to 9</label>
+                  <label class="choice"><input type="radio" name="experience" value="10 to 19" /> 10 to 19</label>
+                  <label class="choice"><input type="radio" name="experience" value="20 or more" /> 20 or more</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Were you part of the Agribusiness Summit 2026? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="summitLink" value="Speaker or facilitator" required /> Speaker or facilitator</label>
+                  <label class="choice"><input type="radio" name="summitLink" value="Partner" /> Partner</label>
+                  <label class="choice"><input type="radio" name="summitLink" value="Attendee" /> Attendee</label>
+                  <label class="choice"><input type="radio" name="summitLink" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <!-- ── Page 2: What you know ── -->
+            <div class="reg__step" data-step="2">
+              <h2>What you know</h2>
+              <p>So we can match you with mentees who need what you do best.</p>
+
+              <fieldset class="field" data-max="2">
+                <legend class="field__legend">Which track could you mentor in? <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to two.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="tracks" value="Production" required /><span>Production<span class="choice__sub">Crops, livestock, poultry, fish; climate-smart farming, inputs, irrigation</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Processing and value addition" /><span>Processing and value addition<span class="choice__sub">Drying, milling, packaging, product development, standards</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Markets and trade" /><span>Markets and trade<span class="choice__sub">Selling, aggregation, export, branding, digital marketing</span></span></label>
+                  <label class="choice"><input type="checkbox" name="tracks" value="Agri-tech and innovation" /><span>Agri-tech and innovation<span class="choice__sub">Drones, farm data, digital platforms, solar</span></span></label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field" data-max="4">
+                <legend class="field__legend">Your strongest areas <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to four.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="expertise" value="Crop production" required /> Crop production</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Livestock and poultry" /> Livestock and poultry</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Aquaculture" /> Aquaculture</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Processing and packaging" /> Processing and packaging</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Standards and FDA registration" /> Standards and FDA registration</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Marketing and sales" /> Marketing and sales</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Export" /> Export</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Aggregation and supply chains" /> Aggregation and supply chains</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Agri-tech and data" /> Agri-tech and data</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Finance and funding" /> Finance and funding</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Records and business management" /> Records and business management</label>
+                  <label class="choice"><input type="checkbox" name="expertise" value="Climate-smart agriculture" /> Climate-smart agriculture</label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Could your mentees spend a day inside your business in Months 1 to 3? <span class="req" aria-hidden="true">*</span><span class="field__hint">Seeing a working agribusiness is the heart of the Learn half of the programme.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="visit" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="visit" value="Maybe" /> Maybe</label>
+                  <label class="choice"><input type="radio" name="visit" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="mentor-f-built">In two or three sentences, what have you built or done in agribusiness? <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="mentor-f-built" name="built" rows="3" required></textarea>
+                <p class="field__error">Please tell us briefly about your experience.</p>
+              </div>
+            </div>
+
+            <!-- ── Page 3: Your time ── -->
+            <div class="reg__step" data-step="3">
+              <h2>Your time</h2>
+              <p>About five hours a month, July to December 2027, plus a monthly mentors' call.</p>
+
+              <fieldset class="field">
+                <legend class="field__legend">Each mentor guides a circle of four mentees. Could you take four? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="capacity" value="Yes, four" required /> Yes, four</label>
+                  <label class="choice"><input type="radio" name="capacity" value="I could take fewer" /> I could take fewer</label>
+                  <label class="choice"><input type="radio" name="capacity" value="Not sure" /> Not sure</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Could you give about five hours a month, July to December 2027? <span class="req" aria-hidden="true">*</span><span class="field__hint">One 90-minute session with your circle of four, and a 45-minute one-to-one with each mentee.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="availability" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="availability" value="Not sure" /> Not sure</label>
+                  <label class="choice"><input type="radio" name="availability" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">How would you prefer to meet? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="format" value="In person" required /> In person</label>
+                  <label class="choice"><input type="radio" name="format" value="Online" /> Online</label>
+                  <label class="choice"><input type="radio" name="format" value="Both" /> Both</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Would you also be willing to...<span class="field__hint">Optional. Tick any.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Lead a group clinic" /> Lead a group clinic</label>
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Judge at Demo Day" /> Judge at Demo Day</label>
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Host a farm or site visit for the cohort" /> Host a farm or site visit for the cohort</label>
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Offer inputs or starter kits" /> Offer inputs or starter kits</label>
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Introduce mentees to buyers or funders" /> Introduce mentees to buyers or funders</label>
+                  <label class="choice"><input type="checkbox" name="alsoWilling" value="Sponsor part of the programme" /> Sponsor part of the programme</label>
+                </div>
+                
+              </fieldset>
+
+              <div class="field">
+                <label for="mentor-f-motivation">Why do you want to mentor?<span class="field__hint">Optional.</span></label>
+                <textarea id="mentor-f-motivation" name="motivation" rows="2"></textarea>
+                
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">Can you give two references (people who have worked with you) when we ask? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="references" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="references" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">We verify every mentor before matching (identity, business and references). Do you agree? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentVerify" value="Yes, I agree" required /> Yes, I agree</label>
+                  <label class="choice"><input type="radio" name="consentVerify" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">May we contact you about the programme? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentContact" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="consentContact" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <div class="reg__nav">
+              <button type="button" class="btn btn--ghost" id="mentor-reg-back" hidden>&larr; Back</button>
+              <span style="flex:1"></span>
+              <button type="button" class="btn btn--lime" id="mentor-reg-next">
+                Continue
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+              <button type="submit" class="btn btn--lime" id="mentor-reg-submit" hidden>
+                Send my interest
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </div>
+
+            <p class="reg__status" id="mentor-reg-status" role="status" aria-live="polite"></p>
+            <p class="reg__unconfigured" id="mentor-reg-unconfigured">
+              This form is not connected yet. In the meantime, write to us at
+              <a href="mailto:info@swkghana.org">info@swkghana.org</a>.
+            </p>
+          </form>
+
+<div class="reg__done" id="mentor-reg-done">
+            <div class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m20 6-11 11-5-5" />
+              </svg>
+            </div>
+            <h2>Thank you for offering.</h2>
+            <p>
+              We will be in touch about next steps: a short conversation, verification and the mentor agreement. Mentor recruitment runs from April to May 2027, and the programme starts in July 2027.
+            </p>
+            <div class="links">
+              <a class="btn btn--lime" href="https://online.atingi.org/auth/emailgiz/referral.php?code=YUj5viM2aQzzJdV" target="_blank" rel="noopener noreferrer">Agribusiness e-Academy</a>
+              <a class="btn btn--ghost" href="https://chat.whatsapp.com/LrSVJrNFHGY6kdPnW8xoTu" target="_blank" rel="noopener noreferrer">Join the WhatsApp community</a>
+            </div>
+          </div>
+            </div>
+            <div class="role-form" id="volunteer-panel" hidden>
+<form id="volunteer-reg-form" novalidate>
+            <div class="reg__progress" id="volunteer-reg-progress">
+              <span class="reg__count">Page <span id="volunteer-reg-step-num">1</span> of 3</span>
+              <span class="reg__bar"><span id="volunteer-reg-bar"></span></span>
+            </div>
+
+            <!-- Honeypot — never named "company"/"organization" (see summit-2026.html for why). -->
+            <div class="hp" aria-hidden="true">
+              <label>Leave this field blank
+                <input type="text" name="swk_ref" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <!-- ── Page 1: About you ── -->
+            <div class="reg__step is-active" data-step="1">
+              <h2>About you</h2>
+              <p>So we know who you are and how to reach you.</p>
+
+              <div class="field">
+                <label for="volunteer-f-fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="volunteer-f-fullName" name="fullName" type="text" autocomplete="name" required />
+                <p class="field__error">Please enter your full name.</p>
+              </div>
+
+              <div class="field">
+                <label for="volunteer-f-phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                <input id="volunteer-f-phone" name="phone" type="tel" autocomplete="tel" required />
+                <p class="field__error">Please enter a phone number we can reach you on.</p>
+              </div>
+
+              <div class="field">
+                <label for="volunteer-f-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input id="volunteer-f-email" name="email" type="email" autocomplete="email" required />
+                <p class="field__error">Please enter your email address.</p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">Gender <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="gender" value="Female" required /> Female</label>
+                  <label class="choice"><input type="radio" name="gender" value="Male" /> Male</label>
+                  <label class="choice"><input type="radio" name="gender" value="Prefer not to say" /> Prefer not to say</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Age <span class="req" aria-hidden="true">*</span><span class="field__hint">Volunteers must be 18 or over.</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="ageGroup" value="Under 18" required /> Under 18</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="18 to 24" /> 18 to 24</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="25 to 29" /> 25 to 29</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="30 to 35" /> 30 to 35</label>
+                  <label class="choice"><input type="radio" name="ageGroup" value="36 or over" /> 36 or over</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="volunteer-f-location">Town and region <span class="req" aria-hidden="true">*</span><span class="field__hint">For example: Kasoa, Central Region</span></label>
+                <input id="volunteer-f-location" name="location" type="text" required />
+                <p class="field__error">Please tell us where you are.</p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">What do you do now? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="status" value="Student" required /> Student</label>
+                  <label class="choice"><input type="radio" name="status" value="Employed" /> Employed</label>
+                  <label class="choice"><input type="radio" name="status" value="Self-employed" /> Self-employed</label>
+                  <label class="choice"><input type="radio" name="status" value="Running a business" /> Running a business</label>
+                  <label class="choice"><input type="radio" name="status" value="Looking for work" /> Looking for work</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="volunteer-f-organisation">School, workplace or organisation<span class="field__hint">Optional.</span></label>
+                <input id="volunteer-f-organisation" name="organisation" type="text" />
+                
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">How have you connected with SWK Ghana so far? <span class="req" aria-hidden="true">*</span><span class="field__hint">Tick all that apply.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="connection" value="I volunteered at the Agribusiness Summit 2026" required /> I volunteered at the Agribusiness Summit 2026</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="I attended the Agribusiness Summit 2026" /> I attended the Agribusiness Summit 2026</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="Agribusiness webinar series" /> Agribusiness webinar series</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="SWK WhatsApp community" /> SWK WhatsApp community</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="Social media" /> Social media</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="A friend told me" /> A friend told me</label>
+                  <label class="choice"><input type="checkbox" name="connection" value="This is my first time" /> This is my first time</label>
+                </div>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+            </div>
+
+            <!-- ── Page 2: How you would like to help ── -->
+            <div class="reg__step" data-step="2">
+              <h2>How you would like to help</h2>
+              <p>Choose the roles that suit you. We will talk with you before agreeing a role.</p>
+
+              <fieldset class="field" data-max="2">
+                <legend class="field__legend">Which roles interest you? <span class="req" aria-hidden="true">*</span><span class="field__hint">Choose up to two.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="areas" value="Mentee support" required /><span>Mentee support<span class="choice__sub">Check in with mentees between sessions and keep session records</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Events" /><span>Events<span class="choice__sub">Orientation in July 2027 and Demo Day in January 2028</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Communications and social media" /><span>Communications and social media<span class="choice__sub">Posts, stories, newsletters and updates</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Photography and video" /><span>Photography and video<span class="choice__sub">Sessions, farm visits and events</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Design" /><span>Design<span class="choice__sub">Graphics, handbooks and certificates</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="WhatsApp community" /><span>WhatsApp community<span class="choice__sub">Welcome members, share opportunities, keep the space safe</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Research and evaluation" /><span>Research and evaluation<span class="choice__sub">Surveys, data and the public impact report</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Partnerships and fundraising" /><span>Partnerships and fundraising<span class="choice__sub">Find and look after sponsors and partners</span></span></label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Tech" /><span>Tech<span class="choice__sub">Help build SWK's own members' system</span></span></label>
+                </div>
+                <p class="field__hint limit-note" aria-live="polite"></p>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="volunteer-f-experience">What experience or skills would you bring? <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="volunteer-f-experience" name="experience" rows="3" required></textarea>
+                <p class="field__error">Please tell us briefly what you would bring.</p>
+              </div>
+
+              <div class="field">
+                <label for="volunteer-f-portfolio">Portfolio, LinkedIn or social link<span class="field__hint">Optional. Useful for design, media and communications roles.</span></label>
+                <input id="volunteer-f-portfolio" name="portfolio" type="url" />
+                
+              </div>
+            </div>
+
+            <!-- ── Page 3: Your time ── -->
+            <div class="reg__step" data-step="3">
+              <h2>Your time</h2>
+              <p>The programme runs from February 2027 (preparation) to January 2028 (Demo Day).</p>
+
+              <fieldset class="field">
+                <legend class="field__legend">When could you help? <span class="req" aria-hidden="true">*</span><span class="field__hint">Tick all that apply.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="periods" value="February to June 2027: fundraising and preparation" required /> February to June 2027: fundraising and preparation</label>
+                  <label class="choice"><input type="checkbox" name="periods" value="July 2027: orientation" /> July 2027: orientation</label>
+                  <label class="choice"><input type="checkbox" name="periods" value="July to September 2027: Part 1, Learn" /> July to September 2027: Part 1, Learn</label>
+                  <label class="choice"><input type="checkbox" name="periods" value="October to December 2027: Part 2, Get started" /> October to December 2027: Part 2, Get started</label>
+                  <label class="choice"><input type="checkbox" name="periods" value="January 2028: Demo Day and graduation" /> January 2028: Demo Day and graduation</label>
+                </div>
+                <p class="field__error">Please tick at least one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Roughly how much time could you give? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="hours" value="About 2 hours a month" required /> About 2 hours a month</label>
+                  <label class="choice"><input type="radio" name="hours" value="About 4 hours a month" /> About 4 hours a month</label>
+                  <label class="choice"><input type="radio" name="hours" value="About 8 hours a month or more" /> About 8 hours a month or more</label>
+                  <label class="choice"><input type="radio" name="hours" value="Only on event days" /> Only on event days</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">How would you prefer to help? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="format" value="In person" required /> In person</label>
+                  <label class="choice"><input type="radio" name="format" value="Online" /> Online</label>
+                  <label class="choice"><input type="radio" name="format" value="Both" /> Both</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <div class="field">
+                <label for="volunteer-f-why">Why do you want to volunteer with this programme? <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="volunteer-f-why" name="why" rows="3" required></textarea>
+                <p class="field__error">Please tell us why.</p>
+              </div>
+
+              <div class="field">
+                <label for="volunteer-f-gain">What do you hope to gain?<span class="field__hint">Optional.</span></label>
+                <textarea id="volunteer-f-gain" name="gain" rows="2"></textarea>
+                
+              </div>
+
+              <fieldset class="field">
+                <legend class="field__legend">You may work with young mentees, so every volunteer signs our code of conduct and safeguarding agreement. Do you agree? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentConduct" value="Yes, I agree" required /> Yes, I agree</label>
+                  <label class="choice"><input type="radio" name="consentConduct" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">Volunteering with SWK Ghana is unpaid. Do you understand? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="unpaidAck" value="Yes, I understand" required /> Yes, I understand</label>
+                  <label class="choice"><input type="radio" name="unpaidAck" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field__legend">May we contact you about volunteering and other SWK Ghana opportunities? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choices choices--inline">
+                  <label class="choice"><input type="radio" name="consentContact" value="Yes" required /> Yes</label>
+                  <label class="choice"><input type="radio" name="consentContact" value="No" /> No</label>
+                </div>
+                <p class="field__error">Please choose one.</p>
+              </fieldset>
+            </div>
+
+            <div class="reg__nav">
+              <button type="button" class="btn btn--ghost" id="volunteer-reg-back" hidden>&larr; Back</button>
+              <span style="flex:1"></span>
+              <button type="button" class="btn btn--lime" id="volunteer-reg-next">
+                Continue
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+              <button type="submit" class="btn btn--lime" id="volunteer-reg-submit" hidden>
+                Send my application
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+            </div>
+
+            <p class="reg__status" id="volunteer-reg-status" role="status" aria-live="polite"></p>
+            <p class="reg__unconfigured" id="volunteer-reg-unconfigured">
+              This form is not connected yet. In the meantime, write to us at
+              <a href="mailto:info@swkghana.org">info@swkghana.org</a>.
+            </p>
+          </form>
+
+<div class="reg__done" id="volunteer-reg-done">
+            <div class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m20 6-11 11-5-5" />
+              </svg>
+            </div>
+            <h2>Thank you for volunteering.</h2>
+            <p>
+              We will be in touch to talk about a role that fits your time and skills. Volunteer roles start from February 2027. In the meantime, the SWK Ghana WhatsApp community is the best place for updates.
+            </p>
+            <div class="links">
+              <a class="btn btn--lime" href="https://online.atingi.org/auth/emailgiz/referral.php?code=YUj5viM2aQzzJdV" target="_blank" rel="noopener noreferrer">Agribusiness e-Academy</a>
+              <a class="btn btn--ghost" href="https://chat.whatsapp.com/LrSVJrNFHGY6kdPnW8xoTu" target="_blank" rel="noopener noreferrer">Join the WhatsApp community</a>
+            </div>
+          </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="swk-strip" aria-hidden="true"></div>
+  <footer class="footer">
+    <div class="shell footer__row">
+      <p>&copy; <span id="year">2026</span> SWK Ghana LBG &middot; <a href="mailto:info@swkghana.org">info@swkghana.org</a></p>
+      <p><a href="https://swkghana.org">swkghana.org</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var y = document.getElementById('year');
+      if (y) y.textContent = String(new Date().getFullYear());
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Where each role's answers go: the same Apps Script web apps as the original pages.
+      // arrays lists the questions that allow several ticks, so they are always sent as lists.
+      var ROLES = {
+              "mentee": {
+                      "endpoint": "https://script.google.com/macros/s/AKfycbw2nWywX4y50eirUYCKGmZ9j7XTGj2GDIybsKdOTe2aNLNrkLuRU6ZkdMn6PRKQk_JfGg/exec",
+                      "arrays": [
+                              "connection",
+                              "tracks",
+                              "challenges",
+                              "support",
+                              "preferredMentors"
+                      ]
+              },
+              "mentor": {
+                      "endpoint": "https://script.google.com/macros/s/AKfycbzhBhwft1c5Mm9cVS4r5mBMJGRHNgY111cqMIyyudyPok7taLk3IFdC7ZdKQVG2LOQqoQ/exec",
+                      "arrays": [
+                              "tracks",
+                              "expertise",
+                              "alsoWilling"
+                      ]
+              },
+              "volunteer": {
+                      "endpoint": "https://script.google.com/macros/s/AKfycbysuMJUft6IGZgKaCdU_XwqTeCRRPeVdayS862lY1YDMbJtzDA1M173iTrSyDEmWAfEEw/exec",
+                      "arrays": [
+                              "connection",
+                              "areas",
+                              "periods"
+                      ]
+              }
+      };
+      var LABELS = { mentee: 'mentee', mentor: 'mentor', volunteer: 'volunteer' };
+      var TOTAL = 3;
+
+      // One sign-up form: pages, checks and sending, for the role with this prefix.
+      var initForm = function (role) {
+        var cfg = ROLES[role];
+        var p = role + '-';
+        var el = function (id) { return document.getElementById(p + id); };
+        var form = el('reg-form');
+        var current = 1;
+        var steps = form.querySelectorAll('.reg__step');
+        var backBtn = el('reg-back');
+        var nextBtn = el('reg-next');
+        var submitBtn = el('reg-submit');
+        var statusEl = el('reg-status');
+        var bar = el('reg-bar');
+        var stepNum = el('reg-step-num');
+        var doneEl = el('reg-done');
+        var unconfiguredEl = el('reg-unconfigured');
+
+        var showStep = function (n) {
+          current = Math.min(TOTAL, Math.max(1, n));
+          steps.forEach(function (s) { s.classList.toggle('is-active', Number(s.dataset.step) === current); });
+          stepNum.textContent = current;
+          bar.style.width = (current / TOTAL) * 100 + '%';
+          backBtn.hidden = current === 1;
+          nextBtn.hidden = current === TOTAL;
+          submitBtn.hidden = current !== TOTAL;
+          statusEl.textContent = '';
+          statusEl.classList.remove('is-error');
+        };
+
+        var wrapOf = function (e) { return e.closest('.field'); };
+        var clearError = function (e) { var w = wrapOf(e); if (w) w.classList.remove('has-error'); e.removeAttribute('aria-invalid'); };
+        var markError = function (e) { var w = wrapOf(e); if (w) w.classList.add('has-error'); e.setAttribute('aria-invalid', 'true'); };
+
+        // Checks only the visible page. A required radio or checkbox group counts as answered when any option is chosen.
+        var validateStep = function () {
+          var step = form.querySelector('.reg__step[data-step="' + current + '"]');
+          var controls = step.querySelectorAll('input, textarea');
+          var seenGroup = {};
+          var firstBad = null;
+          controls.forEach(function (c) {
+            if (!c.required || c.disabled) return;
+            if (c.type === 'radio' || c.type === 'checkbox') {
+              if (seenGroup[c.name]) return;
+              seenGroup[c.name] = true;
+              var group = form.querySelectorAll('input[name="' + c.name + '"]');
+              var picked = Array.prototype.some.call(group, function (r) { return r.checked; });
+              if (!picked) { markError(c); if (!firstBad) firstBad = c; } else clearError(c);
+              return;
+            }
+            var value = String(c.value || '').trim();
+            var ok = value !== '';
+            if (ok && c.type === 'tel') ok = value.replace(/\D/g, '').length >= 9;
+            if (!ok) { markError(c); if (!firstBad) firstBad = c; } else clearError(c);
+          });
+          var email = step.querySelector('input[type="email"]');
+          if (email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+            markError(email);
+            if (!firstBad) firstBad = email;
+          }
+          if (firstBad) {
+            statusEl.textContent = 'Please check the highlighted question' + (form.querySelectorAll('.has-error').length > 1 ? 's' : '') + '.';
+            statusEl.classList.add('is-error');
+            var w = wrapOf(firstBad);
+            (w || firstBad).scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+            return false;
+          }
+          return true;
+        };
+
+        form.addEventListener('input', function (e) { clearError(e.target); });
+        form.addEventListener('change', function (e) { clearError(e.target); });
+
+        // "Choose up to N" questions: a fieldset with data-max refuses one tick too many.
+        form.querySelectorAll('fieldset[data-max]').forEach(function (set) {
+          var max = Number(set.dataset.max);
+          var note = set.querySelector('.limit-note');
+          set.querySelectorAll('input[type="checkbox"]').forEach(function (c) {
+            c.addEventListener('change', function () {
+              var chosen = set.querySelectorAll('input:checked').length;
+              if (chosen > max) { c.checked = false; note.textContent = 'You can choose up to ' + max + '. Untick one to choose another.'; }
+              else note.textContent = '';
+            });
+          });
+        });
+
+        var toFormTop = function () { form.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); };
+        nextBtn.addEventListener('click', function () { if (!validateStep()) return; showStep(current + 1); toFormTop(); });
+        backBtn.addEventListener('click', function () { showStep(current - 1); toFormTop(); });
+        form.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return;
+          if (current < TOTAL) { e.preventDefault(); nextBtn.click(); }
+        });
+
+        var collect = function () {
+          var data = {};
+          var fd = new FormData(form);
+          fd.forEach(function (value, key) {
+            if (data[key] === undefined) data[key] = value;
+            else if (Array.isArray(data[key])) data[key].push(value);
+            else data[key] = [data[key], value];
+          });
+          cfg.arrays.forEach(function (k) { if (data[k] && !Array.isArray(data[k])) data[k] = [data[k]]; });
+          data.company = data.swk_ref || '';
+          delete data.swk_ref;
+          data.source = window.location.href;
+          return data;
+        };
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!validateStep()) return;
+          if (!cfg.endpoint) {
+            unconfiguredEl.style.display = 'block';
+            statusEl.textContent = '';
+            unconfiguredEl.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+            return;
+          }
+          submitBtn.disabled = true;
+          backBtn.disabled = true;
+          statusEl.classList.remove('is-error');
+          statusEl.textContent = 'Sending…';
+          fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(collect()) })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (!res || res.ok !== true) throw new Error((res && res.error) || 'rejected');
+              form.style.display = 'none';
+              document.querySelector('.pick').hidden = true;
+              doneEl.classList.add('is-active');
+              doneEl.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+            })
+            .catch(function (err) {
+              submitBtn.disabled = false;
+              backBtn.disabled = false;
+              statusEl.classList.add('is-error');
+              statusEl.innerHTML = 'Sorry, that did not go through. Please try again, or email <a href="mailto:info@swkghana.org" style="color:inherit">info@swkghana.org</a>.';
+              console.warn('Form failed:', err);
+            });
+        });
+
+        showStep(1);
+      };
+
+      var order = ['mentee', 'mentor', 'volunteer'];
+      order.forEach(initForm);
+
+      var radios = document.querySelectorAll('.roles input[name="role"]');
+      var empty = document.getElementById('formwrap-empty');
+      var pickStatus = document.getElementById('pick-status');
+      var panels = {};
+      order.forEach(function (r) { panels[r] = document.getElementById(r + '-panel'); });
+
+      var choose = function (role, fromUser) {
+        if (!panels[role]) return;
+        order.forEach(function (r) { panels[r].hidden = r !== role; });
+        empty.hidden = true;
+        pickStatus.textContent = 'Showing the ' + LABELS[role] + ' sign-up.';
+        radios.forEach(function (r) { r.checked = r.value === role; });
+        if (window.history && history.replaceState) {
+          var u = new URL(window.location.href);
+          u.searchParams.set('role', role);
+          history.replaceState(null, '', u);
+        }
+        if (fromUser) panels[role].scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+      };
+      radios.forEach(function (r) { r.addEventListener('change', function () { choose(r.value, true); }); });
+
+      // The older addresses open with their role already chosen:
+      // /become-a-mentor for mentors, /volunteers for volunteers, or ?role=mentee|mentor|volunteer.
+      var path = window.location.pathname.replace(/\/+$/, '');
+      var fromQuery = new URLSearchParams(window.location.search).get('role');
+      var start = ROLES[fromQuery] ? fromQuery
+        : path === '/become-a-mentor' ? 'mentor'
+        : path === '/volunteers' ? 'volunteer'
+        : '';
+      if (start) choose(start, false);
+    })();
+  </script>
+</body>
+
+</html>

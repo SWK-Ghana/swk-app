@@ -41,7 +41,7 @@
     },
     {
       "source": "/volunteers",
-      "destination": "/summit-call-for-volunteers.html"
+      "destination": "/mentorship-join.html"
     },
     {
       "source": "/feedback",
@@ -53,11 +53,11 @@
     },
     {
       "source": "/mentorship",
-      "destination": "/summit-mentorship.html"
+      "destination": "/mentorship-join.html"
     },
     {
       "source": "/become-a-mentor",
-      "destination": "/mentorship-2027-mentors.html"
+      "destination": "/mentorship-join.html"
     },
     {
       "source": "/partners",

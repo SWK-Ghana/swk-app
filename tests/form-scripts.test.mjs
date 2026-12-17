@@ -108,3 +108,21 @@ test('the programme forms send the columns their scripts expect', () => {
     }
   }
 })
+
+// The one sign-up page (/mentorship) holds all three forms. Each panel must send
+// the columns of its own script and post to that script's address.
+test('the combined sign-up page keeps each role on its own sheet', () => {
+  const html = readFileSync(new URL('../public/mentorship-join.html', import.meta.url), 'utf8')
+  const roles = [['mentee', 'summit-mentorship', 'summit-mentorship'], ['mentor', 'mentorship-2027-mentors', 'mentorship-2027-mentors'], ['volunteer', 'summit-call-for-volunteers', 'mentorship-2027-volunteers']]
+  for (const [role, page, script] of roles) {
+    const start = html.indexOf(`id="${role}-panel"`)
+    const panel = html.slice(start, html.indexOf('</form>', start))
+    const sent = [...new Set([...panel.matchAll(/<(?:input|textarea)[^>]*name="([a-zA-Z]+)"/g)].map((m) => m[1]).filter((n) => n !== 'swk_ref'))]
+    const gs = readFileSync(new URL(`../docs/${script}.gs`, import.meta.url), 'utf8')
+    const columns = [...gs.match(/var ROW_FIELDS = \[([\s\S]*?)\];/)[1].matchAll(/'([a-zA-Z]+)'/g)].map((m) => m[1]).filter((n) => n !== 'source')
+    assert.deepEqual(sent, columns, `the ${role} form and ${script}.gs disagree`)
+    const old = readFileSync(new URL(`../public/${page}.html`, import.meta.url), 'utf8')
+    const address = old.match(/var ENDPOINT = '([^']+)'/)[1]
+    assert.ok(html.includes(address), `the ${role} form no longer posts to its sheet`)
+  }
+})
