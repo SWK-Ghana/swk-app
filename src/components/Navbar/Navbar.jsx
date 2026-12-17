@@ -86,7 +86,7 @@ const Navbar = ({ logoSrc = "https://res.cloudinary.com/dwgj3lovn/image/upload/v
 
   // Computed inline every render so active state always reflects the current
   // route (a useMemo here can go stale on client-side navigation).
-  const desktopLinks = NAV_LINKS.map((link) =>
+  const renderDesktop = (link) =>
     link.children ? (
       <DropdownItem
         key={link.label}
@@ -100,13 +100,14 @@ const Navbar = ({ logoSrc = "https://res.cloudinary.com/dwgj3lovn/image/upload/v
       />
     ) : (
       <NavItem key={link.href} {...link} active={isActive(link.href)} />
-    )
-  );
+    );
+  const desktopLinks = NAV_LINKS.filter((l) => !l.cta).map(renderDesktop);
+  const desktopCtas = NAV_LINKS.filter((l) => l.cta).map(renderDesktop);
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
       <nav ref={navRef} className="swk-shell">
-        <div className="flex h-16 xs:h-18 sm:h-20 md:h-24 items-center justify-between">
+        <div className="flex h-16 xs:h-18 sm:h-20 md:h-24 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group" aria-label={logoAlt}>
             <img
@@ -117,8 +118,11 @@ const Navbar = ({ logoSrc = "https://res.cloudinary.com/dwgj3lovn/image/upload/v
           </Link>
 
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <ul className="hidden lg:flex items-center justify-center gap-1 xl:gap-3">
             {desktopLinks}
+          </ul>
+          <ul className="hidden lg:flex items-center justify-end gap-2">
+            {desktopCtas}
           </ul>
 
           {/* Mobile Menu Toggle */}
