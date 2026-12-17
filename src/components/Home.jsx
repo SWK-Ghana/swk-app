@@ -208,8 +208,39 @@ const SectionHeader = ({ title, subtitle }) => (
   </div>
 )
 
+// Number pop-in: a figure that starts below the fold rises and fades in once as
+// it scrolls into view. It is fully visible without JavaScript and when the
+// visitor prefers reduced motion.
+const StatNumber = ({ children }) => {
+  const ref = useRef(null)
+  const [waiting, setWaiting] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (el.getBoundingClientRect().top < window.innerHeight) return undefined
+    setWaiting(true)
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setWaiting(false); io.disconnect() }
+    }, { threshold: 0.6 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`text-4xl sm:text-5xl font-bold text-white mb-2 tabular-nums transition duration-500 ease-out ${waiting ? 'translate-y-3 opacity-0' : ''}`}>
+      {children}
+    </div>
+  )
+}
+
+// A link arrow that moves a few pixels on hover or keyboard focus.
+const Arrow = () => (
+  <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transform-none">→</span>
+)
+
 const Home = () => {
   const navigate = useNavigate()
+  const [activeArea, setActiveArea] = useState(0)
   const [isVolunteerOpen, setIsVolunteerOpen] = useState(false)
   const [isPartnerOpen, setIsPartnerOpen] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -578,7 +609,7 @@ const Home = () => {
               { n: '5', label: 'Program Editions' }
             ].map((s, i) => (
               <div key={i}>
-                <div className="text-4xl sm:text-5xl font-bold text-white mb-2">{s.n}</div>
+                <StatNumber>{s.n}</StatNumber>
                 <div className="text-sm sm:text-base text-white/85 font-light">{s.label}</div>
               </div>
             ))}
@@ -634,7 +665,44 @@ const Home = () => {
         {/* ══ 4. FOCUS AREAS ══════════════════════════════════════════════════ */}
         <Section>
           <SectionHeader title="Our Focus Areas" subtitle="Six pillars driving sustainable youth development across Ghana and Africa, led by agribusiness." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 xs:gap-6">
+          {/* Image accordion on wide screens: the panel you point at or tab to widens. */}
+          <div className="hidden lg:flex gap-3 h-[28rem]" onMouseLeave={() => setActiveArea(0)}>
+            {FOCUS_AREAS.map((a, i) => {
+              const open = i === activeArea
+              return (
+                <a
+                  key={a.slug}
+                  href={`/our-work/${a.slug}`}
+                  onMouseEnter={() => setActiveArea(i)}
+                  onFocus={() => setActiveArea(i)}
+                  aria-label={a.name}
+                  style={{ flex: open ? '3.2 1 0%' : '1 1 0%' }}
+                  className="group relative min-w-0 overflow-hidden rounded-xl bg-[#0C2E11] transition-[flex-grow] duration-300 ease-out motion-reduce:transition-none focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#17702D]"
+                >
+                  <img
+                    src={a.hero.src || img(a.hero.path)}
+                    srcSet={a.hero.srcSet || cardSrcset(a.hero.path)}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-[#0C2E11]/90 p-4 text-white">
+                    <h3 className="text-base font-bold leading-tight !text-white">{a.name}</h3>
+                    <div className={`grid transition-all duration-300 ease-out motion-reduce:transition-none ${open ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                      <div className="overflow-hidden">
+                        <p className="text-sm leading-relaxed text-white/90">{a.short}</p>
+                        <span className="mt-2 inline-block text-sm font-bold text-[#A8E04A]">Explore <Arrow /></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:hidden gap-5 xs:gap-6">
             {FOCUS_AREAS.map((a) => (
               <a key={a.slug} href={`/our-work/${a.slug}`} className="group bg-white rounded-xl overflow-hidden shadow-sm border border-gray-200 hover:shadow-md hover:border-[#78C31E] transition-all flex flex-col">
                 <img
@@ -649,7 +717,7 @@ const Home = () => {
                 <div className="p-4 xs:p-5 text-center flex flex-col flex-1">
                   <h3 className="text-base xs:text-lg font-semibold text-gray-900 mb-2 group-hover:text-[#17702D]">{a.name}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed flex-1">{a.short}</p>
-                  <span className="mt-3 text-sm font-bold text-[#17702D] group-hover:underline">Explore <span aria-hidden="true">→</span></span>
+                  <span className="mt-3 text-sm font-bold text-[#17702D] group-hover:underline">Explore <Arrow /></span>
                 </div>
               </a>
             ))}
@@ -795,7 +863,7 @@ const Home = () => {
                   <div className="p-4 xs:p-5 flex flex-col flex-1 text-center">
                     <h3 className="text-base xs:text-lg font-semibold text-gray-900 mb-1">{p.title}</h3>
                     <p className="text-xs xs:text-sm text-gray-600 leading-relaxed flex-1 mb-3">{p.short}</p>
-                    <span className="text-sm font-bold text-[#17702D] group-hover:text-[#1E963C]">Read the story →</span>
+                    <span className="text-sm font-bold text-[#17702D] group-hover:text-[#1E963C]">Read the story <Arrow /></span>
                   </div>
                 </Link>
               )
