@@ -10,7 +10,7 @@ import { FlowPanel } from './Patterns'
 
 const FACTS = [
   ['20', 'young agripreneurs, aged 18 to 35'],
-  ['5', 'paid mentors who run agribusinesses'],
+  ['5', 'mentors who run agribusinesses'],
   ['6', 'months, July to December 2027'],
   ['40%+', 'of places for young women'],
 ]
@@ -22,7 +22,7 @@ const HALVES = [
 ]
 
 const PROMISES = [
-  { icon: LuClipboardCheck, title: 'Paid against work done', text: 'Mentor stipends are paid only against session logs; first-step grants only against receipts and an approved plan.' },
+  { icon: LuClipboardCheck, title: 'Grants against receipts', text: 'First-step grants are released only against receipts and an approved plan.' },
   { icon: LuReceipt, title: 'A receipt for every gift', text: 'Paystack emails you a receipt straight away, and SWK Ghana acknowledges every gift.' },
   { icon: LuShieldCheck, title: 'Results in public', text: 'A public impact report in February 2028, and a follow-up six months after graduation.' },
 ]

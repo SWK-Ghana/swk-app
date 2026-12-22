@@ -6,6 +6,8 @@ import {
 import Seo from './Seo'
 import PageHero from './PageHero'
 import { FlowPanel } from './Patterns'
+import { Arrow, PopNumber } from './MotionBits'
+import { useSeenOnce } from './useSeenOnce'
 
 // The SWK Agribusiness Mentorship Programme 2027: what it is, how it works,
 // who can join and how to get involved. The forms live on their own pages
@@ -15,7 +17,7 @@ import { FlowPanel } from './Patterns'
 
 const FACTS = [
   { n: '20', label: 'young agripreneurs, aged 18 to 35' },
-  { n: '5', label: 'paid mentors who run agribusinesses' },
+  { n: '5', label: 'mentors who run agribusinesses' },
   { n: '6', label: 'months, July to December 2027' },
   { n: '40%+', label: 'of places for young women' },
 ]
@@ -74,7 +76,7 @@ const DATES = [
 
 const WAYS = [
   { icon: LuSprout, title: 'Young people', text: 'Aged 18 to 35 with an agribusiness idea or an early venture? Register your interest and we will tell you when applications open.', cta: 'Register your interest', to: '/mentorship' },
-  { icon: LuHandshake, title: 'Mentors', text: 'Run an agribusiness with at least five years\' experience? Guide a circle of four young people, with a monthly stipend.', cta: 'Become a mentor', to: '/become-a-mentor' },
+  { icon: LuHandshake, title: 'Mentors', text: 'Run an agribusiness with at least five years\' experience? Guide a circle of four young people for six months.', cta: 'Become a mentor', to: '/become-a-mentor' },
   { icon: LuHeartHandshake, title: 'Volunteers', text: 'Help with mentee support, events, communications, design, research and more, in person or online.', cta: 'Volunteer with us', to: '/volunteers' },
   { icon: LuMail, title: 'Givers and sponsors', text: 'Give online to support a young person, or, as an organisation, fund a mentor circle, an event, or give in kind.', cta: 'Support the programme', href: '/support-mentorship' },
 ]
@@ -85,12 +87,12 @@ const FAQS = [
   ['How much time will it take?', 'Each month: one 90-minute circle session, one 45-minute one-to-one with your mentor, one cohort clinic and a short progress report, plus the work on your own plan in between.'],
   ['Where does it happen?', 'A mix of online sessions and in-person time, including a day inside your mentor\'s business. Selected mentees will get full details at orientation.'],
   ['How are mentees chosen?', 'Through an open, scored process: an application, a short interview and matching with a mentor in the track that fits your idea.'],
-  ['Who are the mentors?', 'Practitioners with at least five years in agribusiness. Every mentor is verified (identity, business and two references), trained, and paid a monthly stipend.'],
+  ['Who are the mentors?', 'Practitioners with at least five years in agribusiness. Every mentor is verified (identity, business and two references) and trained before the programme starts.'],
   ['What happens after the six months?', 'You present your plan at Demo Day in January 2028 to partners, buyers and funders, join our alumni network, and we check in again six months later.'],
 ]
 
-const btnLime = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#78C31E] px-6 py-3.5 text-sm font-bold text-[#0C2E11] transition-colors hover:bg-[#8AD62B] hover:text-[#0C2E11] sm:text-base'
-const btnLine = 'inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10 hover:text-white sm:text-base'
+const btnLime = 'group inline-flex items-center justify-center gap-2 rounded-xl bg-[#78C31E] px-6 py-3.5 text-sm font-bold text-[#0C2E11] transition-colors hover:bg-[#8AD62B] hover:text-[#0C2E11] sm:text-base'
+const btnLine = 'group inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10 hover:text-white sm:text-base'
 
 const SectionHead = ({ title, children }) => (
   <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
@@ -99,11 +101,41 @@ const SectionHead = ({ title, children }) => (
   </div>
 )
 
+// Part 1 and Part 2 cards. When a card scrolls into view, a thin lime line
+// fills down beside the months and each month's marker fills in turn, so the
+// three months read as a sequence. Fully filled without JavaScript and when
+// the visitor prefers reduced motion.
+const HalfCard = ({ h }) => {
+  const [ref, waiting] = useSeenOnce(0.4)
+  return (
+    <div ref={ref} className="relative isolate overflow-hidden rounded-2xl bg-[#0C2E11] p-6 text-white sm:p-8">
+      <p className="text-sm font-bold text-[#A8E04A]">{h.when}</p>
+      <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">{h.title}</h3>
+      <ol className="relative mt-4 space-y-4 pl-7">
+        <span aria-hidden="true" className="absolute bottom-3 left-[7px] top-2 w-0.5 overflow-hidden rounded-full bg-white/15">
+          <span className={`block h-full w-full origin-top bg-[#78C31E] transition-transform duration-[900ms] ease-out motion-reduce:transition-none ${waiting ? 'scale-y-0' : 'scale-y-100'}`} />
+        </span>
+        {h.months.map(([m, t], i) => (
+          <li key={m} className="relative">
+            <span
+              aria-hidden="true"
+              style={{ transitionDelay: waiting ? '0ms' : `${i * 300}ms` }}
+              className={`absolute -left-7 top-1 h-4 w-4 rounded-full border-2 border-[#78C31E] transition-colors duration-300 motion-reduce:transition-none ${waiting ? 'bg-[#0C2E11]' : 'bg-[#78C31E]'}`}
+            />
+            <p className="font-bold text-[#A8E04A]">{m}</p>
+            <p className="mt-1 text-sm leading-relaxed text-white/85">{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 const MentorshipProgramme = () => (
   <div className="min-h-screen bg-white">
     <Seo
       title="Agribusiness Mentorship Programme 2027 | SWK Ghana"
-      description="A six-month programme for 20 young agripreneurs in Ghana, aged 18 to 35, guided by five paid mentors who run agribusinesses. Learn from a mentor, then take your first steps. July to December 2027."
+      description="A six-month programme for 20 young agripreneurs in Ghana, aged 18 to 35, guided by five mentors who run agribusinesses. Learn from a mentor, then take your first steps. July to December 2027."
       path="/mentorship-programme"
     />
 
@@ -127,7 +159,7 @@ const MentorshipProgramme = () => (
       )}
     >
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/mentorship" className={btnLime}>Register your interest <LuArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+        <a href="/mentorship" className={btnLime}>Register your interest <Arrow icon={LuArrowRight} /></a>
         <a href="/become-a-mentor" className={btnLine}>Become a mentor</a>
       </div>
       <p className="mt-4 text-sm text-white/65">Applications open 10 May 2027. Registering your interest now is free and takes about five minutes.</p>
@@ -140,7 +172,7 @@ const MentorshipProgramme = () => (
           {FACTS.map((f) => (
             <div key={f.label}>
               <dt className="sr-only">{f.label}</dt>
-              <dd className="text-3xl font-bold text-[#78C31E] sm:text-4xl">{f.n}</dd>
+              <PopNumber className="text-3xl font-bold text-[#78C31E] sm:text-4xl">{f.n}</PopNumber>
               <dd className="mt-1 text-sm text-white/80">{f.label}</dd>
             </div>
           ))}
@@ -168,8 +200,8 @@ const MentorshipProgramme = () => (
                 <p className={`mt-2 flex-1 text-sm leading-relaxed ${j.current ? 'text-white/85' : 'text-gray-600'}`}>{j.text}</p>
                 <p className={`mt-3 text-sm font-bold ${j.current ? 'text-[#A8E04A]' : 'text-[#17702D]'}`}>{j.stat}</p>
                 {j.link && (
-                  <a href={j.link.href} className="mt-3 inline-flex items-center justify-center gap-1.5 self-center text-sm font-bold text-[#17702D] hover:underline">
-                    {j.link.label} <LuArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <a href={j.link.href} className="mt-3 group inline-flex items-center justify-center gap-1.5 self-center text-sm font-bold text-[#17702D] hover:underline">
+                    {j.link.label} <Arrow icon={LuArrowRight} />
                   </a>
                 )}
               </li>
@@ -205,20 +237,7 @@ const MentorshipProgramme = () => (
           Each of five mentors guides a circle of four young people. First you learn inside a working agribusiness; then you take your first real steps.
         </SectionHead>
         <div className="grid gap-5 lg:grid-cols-2">
-          {HALVES.map((h) => (
-            <div key={h.title} className="relative isolate overflow-hidden rounded-2xl bg-[#0C2E11] p-6 text-white sm:p-8">
-              <p className="text-sm font-bold text-[#A8E04A]">{h.when}</p>
-              <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">{h.title}</h3>
-              <ul className="mt-4 space-y-4">
-                {h.months.map(([m, t]) => (
-                  <li key={m}>
-                    <p className="font-bold text-[#A8E04A]">{m}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-white/85">{t}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {HALVES.map((h) => <HalfCard key={h.title} h={h} />)}
         </div>
         <div className="mt-5 flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#78C31E] bg-[#F4FAEC] p-5 text-center sm:flex-row sm:gap-4">
           <span className="font-bold text-[#123D16]">January 2028</span>
@@ -258,7 +277,7 @@ const MentorshipProgramme = () => (
             <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2FAE8] text-[#17702D]"><LuHandshake className="h-5 w-5" aria-hidden="true" /></div>
             <h3 className="text-center text-lg font-bold text-gray-900">Mentors</h3>
             <ul className="mx-auto mt-3 w-fit space-y-2 text-sm text-gray-700">
-              {['At least five years in agribusiness', 'Verified: identity, business and two references', 'Trained, and paid a monthly stipend', 'Two reserve mentors on standby'].map((t) => (
+              {['At least five years in agribusiness', 'Verified: identity, business and two references', 'Trained before the programme starts', 'Two reserve mentors on standby'].map((t) => (
                 <li key={t} className="flex gap-2"><LuCheck className="mt-0.5 h-4 w-4 flex-none text-[#17702D]" aria-hidden="true" />{t}</li>
               ))}
             </ul>
@@ -296,7 +315,7 @@ const MentorshipProgramme = () => (
         <SectionHead title="There is a place for you in this programme." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WAYS.map((w) => {
-            const cls = 'mt-auto inline-flex items-center justify-center gap-1.5 self-center rounded-xl bg-[#17702D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0F5A24] hover:text-white'
+            const cls = 'group mt-auto inline-flex items-center justify-center gap-1.5 self-center rounded-xl bg-[#17702D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0F5A24] hover:text-white'
             return (
               <div key={w.title} className="flex flex-col rounded-2xl border border-[#D4F0A0] bg-[#F2FAE8] p-6 text-center">
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17702D] shadow-sm ring-1 ring-[#D4F0A0]">
@@ -305,8 +324,8 @@ const MentorshipProgramme = () => (
                 <h3 className="text-lg font-bold text-gray-900">{w.title}</h3>
                 <p className="mb-5 mt-2 flex-1 text-sm leading-relaxed text-gray-600">{w.text}</p>
                 {w.to
-                  ? <a href={w.to} className={cls}>{w.cta} <LuArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-                  : <a href={w.href} className={cls}>{w.cta} <LuArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+                  ? <a href={w.to} className={cls}>{w.cta} <Arrow icon={LuArrowRight} /></a>
+                  : <a href={w.href} className={cls}>{w.cta} <Arrow icon={LuArrowRight} /></a>}
               </div>
             )
           })}
@@ -338,7 +357,7 @@ const MentorshipProgramme = () => (
         <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to grow your agribusiness?</h2>
         <p className="mx-auto mt-3 max-w-2xl text-white/90">Register your interest today, and join our WhatsApp community for free webinars and opportunities while you wait.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a href="/mentorship" className={btnLime}>Register your interest <LuArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <a href="/mentorship" className={btnLime}>Register your interest <Arrow icon={LuArrowRight} /></a>
           <a href="https://chat.whatsapp.com/LrSVJrNFHGY6kdPnW8xoTu" target="_blank" rel="noopener noreferrer" className={btnLine}>Join our WhatsApp community</a>
         </div>
       </FlowPanel>
