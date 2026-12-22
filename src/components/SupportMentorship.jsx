@@ -46,14 +46,13 @@ const after = (
     <section className="bg-white py-16 sm:py-20">
       <div className="swk-shell">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#17702D]">The programme your gift funds</p>
-          <h2 className="mt-2 text-2xl font-bold leading-tight text-gray-900 sm:text-3xl md:text-4xl">Learn from a mentor. Then take your first steps.</h2>
+          <h2 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl md:text-4xl">Learn from a mentor. Then take your first steps.</h2>
           <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">Phase 2 of our agribusiness journey, after five webinars crowned by the 2026 Agribusiness Summit. Each of five mentors guides a circle of four young people for six months.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {HALVES.map(([when, title, text], i) => (
             <div key={title} className={`rounded-2xl p-6 text-center ${i === 2 ? 'border-2 border-dashed border-[#78C31E] bg-[#F4FAEC]' : 'bg-[#0C2E11] text-white'}`}>
-              <span className="inline-block rounded-full bg-[#78C31E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#123D16]">{when}</span>
+              <p className={`text-sm font-bold ${i === 2 ? 'text-[#17702D]' : 'text-[#A8E04A]'}`}>{when}</p>
               <h3 className={`mt-3 text-xl font-bold ${i === 2 ? 'text-gray-900' : 'text-white'}`}>{title}</h3>
               <p className={`mt-2 text-sm leading-relaxed ${i === 2 ? 'text-gray-700' : 'text-white/85'}`}>{text}</p>
             </div>
@@ -70,8 +69,7 @@ const after = (
     <section className="swk-weave py-16 sm:py-20">
       <div className="swk-shell">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#17702D]">Our promise to you</p>
-          <h2 className="mt-2 text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">Every cedi accounted for.</h2>
+          <h2 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">Every cedi accounted for.</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {PROMISES.map((p) => (

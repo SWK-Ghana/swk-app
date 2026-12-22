@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  LuArrowRight, LuCalendarDays, LuChartColumn, LuClipboardList, LuHandshake, LuHeartHandshake, LuMail,
+  LuArrowRight, LuCalendarDays, LuChartColumn, LuCheck, LuClipboardList, LuHandshake, LuHeartHandshake, LuMail,
   LuMessagesSquare, LuSprout, LuUser, LuUsers,
 } from 'react-icons/lu'
 import Seo from './Seo'
@@ -22,9 +22,9 @@ const FACTS = [
 
 // Phase 1 (sensitisation and education: five webinars, crowned by the Summit), then Phase 2.
 const JOURNEY = [
-  { tag: 'Phase 1 · 2025 to 2026', title: 'Five agribusiness webinars', text: 'Sensitisation and education: practical, online sessions on agribusiness, from strategic partnerships to the Elevator Pitch Workshop.', stat: '300+ young people in 9+ countries', link: { href: '/our-work/agribusiness', label: 'Our agribusiness work' } },
-  { tag: 'The crown of Phase 1', title: 'Agribusiness Summit 2026', text: 'Our first in-person Summit, on 7 November 2026 in Accra: a panel, Spotlight talks from the field and a hands-on Agribusiness Model Canvas workshop.', stat: '138 registrations · 62 in the room', link: { href: '/reports/agribusiness-summit-2026', label: 'Read the Summit report' } },
-  { tag: 'Phase 2 · 2027', title: 'Mentorship Programme', text: 'Six months with a mentor who runs an agribusiness: learn inside a real business, then take your first steps.', stat: '20 young people · 5 mentors · 6 months', current: true },
+  { tag: 'Phase 1, 2025 to 2026', title: 'Five agribusiness webinars', text: 'Sensitisation and education: practical, online sessions on agribusiness, from strategic partnerships to the Elevator Pitch Workshop.', stat: '300+ young people in 9+ countries', link: { href: '/our-work/agribusiness', label: 'Our agribusiness work' } },
+  { tag: 'The crown of Phase 1', title: 'Agribusiness Summit 2026', text: 'Our first in-person Summit, on 7 November 2026 in Accra: a panel, Spotlight talks from the field and a hands-on Agribusiness Model Canvas workshop.', stat: '138 registered, 62 in the room', link: { href: '/reports/agribusiness-summit-2026', label: 'Read the Summit report' } },
+  { tag: 'Phase 2, 2027', title: 'Mentorship Programme', text: 'Six months with a mentor who runs an agribusiness: learn inside a real business, then take your first steps.', stat: '20 young people, 5 mentors, 6 months', current: true },
 ]
 
 const WHY = [
@@ -38,18 +38,18 @@ const HALVES = [
     when: 'July to September 2027',
     title: 'Part 1: Learn from the mentors',
     months: [
-      ['July · Immersion', 'Goals, a starting baseline, the Agribusiness Model Canvas, and a day inside your mentor\'s business.'],
-      ['August · Markets and operations', 'How your mentor finds customers, sources inputs and keeps records, plus ten conversations with your own potential customers.'],
-      ['September · Money and the plan', 'Costing, cash flow and funding options, ending with a business plan and start-up budget reviewed at a Plan Review.'],
+      ['July: Immersion', 'Goals, a starting baseline, the Agribusiness Model Canvas, and a day inside your mentor\'s business.'],
+      ['August: Markets and operations', 'How your mentor finds customers, sources inputs and keeps records, plus ten conversations with your own potential customers.'],
+      ['September: Money and the plan', 'Costing, cash flow and funding options, ending with a business plan and start-up budget reviewed at a Plan Review.'],
     ],
   },
   {
     when: 'October to December 2027',
     title: 'Part 2: Get started',
     months: [
-      ['October · Who to turn to', 'Meet finance providers, the Registrar of Companies, FDA and Ghana Standards Authority, extension officers, suppliers and buyers, and build your own support map.'],
-      ['November · First steps', 'Take at least one concrete first step: registering a name, securing land, a test batch, lining up buyers or applying for funding.'],
-      ['December · The road ahead', 'A 12-month roadmap and a pitch, ready for Demo Day.'],
+      ['October: Who to turn to', 'Meet finance providers, the Registrar of Companies, FDA and Ghana Standards Authority, extension officers, suppliers and buyers, and build your own support map.'],
+      ['November: First steps', 'Take at least one concrete first step: registering a name, securing land, a test batch, lining up buyers or applying for funding.'],
+      ['December: The road ahead', 'A 12-month roadmap and a pitch, ready for Demo Day.'],
     ],
   },
 ]
@@ -92,10 +92,9 @@ const FAQS = [
 const btnLime = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#78C31E] px-6 py-3.5 text-sm font-bold text-[#0C2E11] transition-colors hover:bg-[#8AD62B] hover:text-[#0C2E11] sm:text-base'
 const btnLine = 'inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10 hover:text-white sm:text-base'
 
-const SectionHead = ({ eyebrow, title, children }) => (
+const SectionHead = ({ title, children }) => (
   <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#17702D]">{eyebrow}</p>
-    <h2 className="mt-2 text-2xl font-bold leading-tight text-gray-900 sm:text-3xl md:text-4xl">{title}</h2>
+    <h2 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl md:text-4xl">{title}</h2>
     {children && <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">{children}</p>}
   </div>
 )
@@ -113,7 +112,6 @@ const MentorshipProgramme = () => (
       lede="Phase 2 of our agribusiness journey. Learn from a mentor, then take your first steps: six months for 20 young agripreneurs in Ghana, guided by people who already run agribusinesses."
       aside={(
         <div className="relative mx-auto w-full max-w-xl">
-          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-[#78C31E]/80" aria-hidden="true" />
           <img
             src="/summit-2026/group-800.webp"
             srcSet="/summit-2026/group-800.webp 800w, /summit-2026/group-1600.webp 1600w"
@@ -153,7 +151,7 @@ const MentorshipProgramme = () => (
     {/* One journey: Phase 1 (webinars, crowned by the Summit), then Phase 2 (mentorship) */}
     <section className="py-16 sm:py-20">
       <div className="swk-shell">
-        <SectionHead eyebrow="Our agribusiness journey" title="Not a new start: the next step.">
+        <SectionHead title="Not a new start: the next step.">
           Phase 1 raised awareness and built knowledge. The Summit crowned it. Phase 2 turns that knowledge into businesses, with a mentor at your side.
         </SectionHead>
         <ol className="grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -164,8 +162,8 @@ const MentorshipProgramme = () => (
                   <LuArrowRight className="h-7 w-7 rotate-90 lg:rotate-0" />
                 </li>
               )}
-              <li className={`flex flex-col rounded-2xl p-6 text-center ${j.current ? 'bg-[#0C2E11] text-white shadow-xl' : 'border border-[#D4F0A0] bg-gradient-to-br from-[#F2FAE8] to-white'}`}>
-                <span className={`mx-auto rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${j.current ? 'bg-[#78C31E] text-[#123D16]' : 'bg-white text-[#17702D] ring-1 ring-[#D4F0A0]'}`}>{j.tag}</span>
+              <li className={`flex flex-col rounded-2xl p-6 text-center ${j.current ? 'bg-[#0C2E11] text-white shadow-xl' : 'border border-[#D4F0A0] bg-[#F2FAE8]'}`}>
+                <p className={`text-sm font-bold ${j.current ? 'text-[#A8E04A]' : 'text-[#17702D]'}`}>{j.tag}</p>
                 <h3 className={`mt-3 text-xl font-bold ${j.current ? 'text-white' : 'text-gray-900'}`}>{j.title}</h3>
                 <p className={`mt-2 flex-1 text-sm leading-relaxed ${j.current ? 'text-white/85' : 'text-gray-600'}`}>{j.text}</p>
                 <p className={`mt-3 text-sm font-bold ${j.current ? 'text-[#A8E04A]' : 'text-[#17702D]'}`}>{j.stat}</p>
@@ -184,7 +182,7 @@ const MentorshipProgramme = () => (
     {/* Why */}
     <section className="swk-weave py-16 sm:py-20">
       <div className="swk-shell">
-        <SectionHead eyebrow="Why this programme" title="Young people see the opportunity. Too few have someone to show them how.">
+        <SectionHead title="Young people see the opportunity. Too few have someone to show them how.">
           The programme connects young people with agribusiness ideas to people who have already built one, for long enough to make a real difference.
         </SectionHead>
         <div className="grid gap-5 md:grid-cols-3">
@@ -203,13 +201,13 @@ const MentorshipProgramme = () => (
     {/* How it works */}
     <section className="py-16 sm:py-20">
       <div className="swk-shell">
-        <SectionHead eyebrow="How it works" title="Six months, in two halves.">
+        <SectionHead title="Six months, in two halves.">
           Each of five mentors guides a circle of four young people. First you learn inside a working agribusiness; then you take your first real steps.
         </SectionHead>
         <div className="grid gap-5 lg:grid-cols-2">
           {HALVES.map((h) => (
             <div key={h.title} className="relative isolate overflow-hidden rounded-2xl bg-[#0C2E11] p-6 text-white sm:p-8">
-              <span className="inline-block rounded-full bg-[#78C31E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#123D16]">{h.when}</span>
+              <p className="text-sm font-bold text-[#A8E04A]">{h.when}</p>
               <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">{h.title}</h3>
               <ul className="mt-4 space-y-4">
                 {h.months.map(([m, t]) => (
@@ -223,7 +221,7 @@ const MentorshipProgramme = () => (
           ))}
         </div>
         <div className="mt-5 flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#78C31E] bg-[#F4FAEC] p-5 text-center sm:flex-row sm:gap-4">
-          <span className="rounded-full bg-[#78C31E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#123D16]">January 2028</span>
+          <span className="font-bold text-[#123D16]">January 2028</span>
           <p className="text-gray-800"><strong className="text-[#123D16]">Demo Day and graduation:</strong> mentees present their plans to partners, buyers and funders.</p>
         </div>
 
@@ -245,14 +243,14 @@ const MentorshipProgramme = () => (
     {/* Who can join, and key dates */}
     <section className="swk-weave py-16 sm:py-20">
       <div className="swk-shell">
-        <SectionHead eyebrow="Who can join" title="For young people ready to build in agribusiness." />
+        <SectionHead title="For young people ready to build in agribusiness." />
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2FAE8] text-[#17702D]"><LuSprout className="h-5 w-5" aria-hidden="true" /></div>
             <h3 className="text-center text-lg font-bold text-gray-900">Mentees</h3>
             <ul className="mx-auto mt-3 w-fit space-y-2 text-sm text-gray-700">
               {['Aged 18 to 35, living in Ghana', 'An agribusiness idea, or a venture up to three years old', 'Ready to commit to six months', 'At least 40% of places for young women'].map((t) => (
-                <li key={t} className="flex gap-2"><span className="font-bold text-[#17702D]">✓</span>{t}</li>
+                <li key={t} className="flex gap-2"><LuCheck className="mt-0.5 h-4 w-4 flex-none text-[#17702D]" aria-hidden="true" />{t}</li>
               ))}
             </ul>
           </div>
@@ -261,7 +259,7 @@ const MentorshipProgramme = () => (
             <h3 className="text-center text-lg font-bold text-gray-900">Mentors</h3>
             <ul className="mx-auto mt-3 w-fit space-y-2 text-sm text-gray-700">
               {['At least five years in agribusiness', 'Verified: identity, business and two references', 'Trained, and paid a monthly stipend', 'Two reserve mentors on standby'].map((t) => (
-                <li key={t} className="flex gap-2"><span className="font-bold text-[#17702D]">✓</span>{t}</li>
+                <li key={t} className="flex gap-2"><LuCheck className="mt-0.5 h-4 w-4 flex-none text-[#17702D]" aria-hidden="true" />{t}</li>
               ))}
             </ul>
           </div>
@@ -270,7 +268,7 @@ const MentorshipProgramme = () => (
             <h3 className="text-center text-lg font-bold text-gray-900">Tracks</h3>
             <ul className="mx-auto mt-3 w-fit space-y-2 text-sm text-gray-700">
               {TRACKS.map((t) => (
-                <li key={t} className="flex gap-2"><span className="font-bold text-[#17702D]">✓</span>{t}</li>
+                <li key={t} className="flex gap-2"><LuCheck className="mt-0.5 h-4 w-4 flex-none text-[#17702D]" aria-hidden="true" />{t}</li>
               ))}
             </ul>
             <p className="mt-3 text-center text-xs text-gray-500">Finance and funding readiness runs through every track.</p>
@@ -282,8 +280,8 @@ const MentorshipProgramme = () => (
         </h3>
         <ol className="mx-auto mt-5 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {DATES.map(([d, t]) => (
-            <li key={d} className="rounded-2xl border-t-4 border-[#78C31E] bg-white p-5 text-center shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-wide text-[#17702D]">{d}</p>
+            <li key={d} className="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm">
+              <p className="text-base font-bold text-[#17702D]">{d}</p>
               <p className="mt-1 text-gray-800">{t}</p>
             </li>
           ))}
@@ -295,12 +293,12 @@ const MentorshipProgramme = () => (
     {/* Get involved */}
     <section className="py-16 sm:py-20">
       <div className="swk-shell">
-        <SectionHead eyebrow="Get involved" title="There is a place for you in this programme." />
+        <SectionHead title="There is a place for you in this programme." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WAYS.map((w) => {
             const cls = 'mt-auto inline-flex items-center justify-center gap-1.5 self-center rounded-xl bg-[#17702D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0F5A24] hover:text-white'
             return (
-              <div key={w.title} className="flex flex-col rounded-2xl border border-[#D4F0A0] bg-gradient-to-br from-[#F2FAE8] to-white p-6 text-center">
+              <div key={w.title} className="flex flex-col rounded-2xl border border-[#D4F0A0] bg-[#F2FAE8] p-6 text-center">
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17702D] shadow-sm ring-1 ring-[#D4F0A0]">
                   <w.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
@@ -319,7 +317,7 @@ const MentorshipProgramme = () => (
     {/* FAQ */}
     <section className="swk-weave py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <SectionHead eyebrow="Questions" title="Frequently asked questions" />
+        <SectionHead title="Frequently asked questions" />
         <div className="space-y-3">
           {FAQS.map(([q, a]) => (
             <details key={q} className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm open:border-[#B5DE7F]">
